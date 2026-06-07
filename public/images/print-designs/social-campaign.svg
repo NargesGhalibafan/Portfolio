@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Social campaign placeholder">
+  <rect width="800" height="1000" fill="#151218"/>
+  <rect x="95" y="95" width="610" height="610" rx="56" fill="#f7f3ef"/>
+  <rect x="150" y="160" width="500" height="140" rx="36" fill="#7c5cff"/>
+  <rect x="150" y="350" width="220" height="220" rx="36" fill="#c6b6ff"/>
+  <rect x="430" y="350" width="220" height="220" rx="36" fill="#151218"/>
+  <text x="105" y="840" font-family="Georgia,serif" font-size="72" fill="#fff">Dashboard</text>
+</svg>

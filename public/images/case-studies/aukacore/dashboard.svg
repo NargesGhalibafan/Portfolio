@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="Aukacore dashboard placeholder">
+  <rect width="1440" height="900" fill="#f6f4fb"/>
+  <rect x="70" y="60" width="1300" height="780" rx="38" fill="#151218"/>
+  <rect x="110" y="110" width="230" height="680" rx="26" fill="#211d28"/>
+  <rect x="390" y="120" width="260" height="150" rx="26" fill="#7c5cff"/>
+  <rect x="690" y="120" width="260" height="150" rx="26" fill="#c6b6ff"/>
+  <rect x="990" y="120" width="300" height="150" rx="26" fill="#fff"/>
+  <rect x="390" y="320" width="900" height="420" rx="30" fill="#fff"/>
+  <path d="M450 640c100-180 220-70 320-150s170-190 300-90" fill="none" stroke="#7c5cff" stroke-width="18" stroke-linecap="round"/>
+</svg>

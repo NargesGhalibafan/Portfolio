@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Pome X logo">
+  <rect width="300" height="300" rx="72" fill="#f7f3ef"/>
+  <circle cx="128" cy="142" r="58" fill="#151218"/>
+  <path d="M168 112l58 76M226 112l-58 76" stroke="#7c5cff" stroke-width="22" stroke-linecap="round"/>
+</svg>

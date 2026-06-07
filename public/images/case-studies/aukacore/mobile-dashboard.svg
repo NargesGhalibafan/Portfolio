@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 932" role="img" aria-label="Aukacore mobile dashboard placeholder">
+  <rect width="430" height="932" fill="#f7f3ef"/>
+  <rect x="28" y="70" width="374" height="190" rx="32" fill="#151218"/>
+  <rect x="52" y="106" width="180" height="22" rx="11" fill="#fff" opacity=".75"/>
+  <rect x="52" y="158" width="230" height="54" rx="18" fill="#7c5cff"/>
+  <rect x="28" y="300" width="176" height="160" rx="28" fill="#fff"/>
+  <rect x="226" y="300" width="176" height="160" rx="28" fill="#c6b6ff"/>
+  <rect x="28" y="500" width="374" height="300" rx="30" fill="#fff"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Fintech brochure placeholder">
+  <rect width="800" height="1000" fill="#f7f3ef"/>
+  <rect x="70" y="70" width="660" height="860" rx="36" fill="#151218"/>
+  <text x="120" y="210" font-family="Georgia,serif" font-size="76" fill="#fff">Fintech</text>
+  <rect x="120" y="300" width="300" height="34" rx="17" fill="#c6b6ff"/>
+  <rect x="120" y="390" width="560" height="260" rx="30" fill="#fff" opacity=".9"/>
+  <rect x="120" y="710" width="250" height="70" rx="35" fill="#7c5cff"/>
+</svg>

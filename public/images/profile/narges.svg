@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Narges profile placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f3ef"/>
+      <stop offset="0.52" stop-color="#c6b6ff"/>
+      <stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="360" r="170" fill="#151218" opacity=".14"/>
+  <path d="M160 900c32-210 140-316 240-316s208 106 240 316" fill="#151218" opacity=".18"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="74" font-weight="700" fill="#151218">N</text>
+</svg>
