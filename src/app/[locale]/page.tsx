@@ -27,7 +27,7 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
       <LogosSection locale={locale} />
       <PrintDesignsSection locale={locale} />
       <TestimonialsSection locale={locale} />
-      <ContactSection locale={locale} />
+      {/*<ContactSection locale={locale} />*/}
     </main>
   );
 }
