@@ -1,17 +1,25 @@
+import {ArrowUp, ArrowUpRight} from "lucide-react";
+import {getTranslations} from "next-intl/server";
 import type {Locale} from "@/i18n/routing";
 import {profile} from "@/data/profile";
+import {t} from "@/lib/localize";
 
-export function SiteFooter({locale}: {locale: Locale}) {
+export async function SiteFooter({locale, landing = false}: {locale: Locale; landing?: boolean}) {
+  const copy = await getTranslations({locale, namespace: "portfolio"});
+
   return (
-    <footer className="bg-inverse px-6 py-10 text-inverseText">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-inverseText/65 md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} {profile.name}. Portfolio.</p>
-        <div className="flex gap-4">
-          {profile.socials.map((social) => (
-            <a key={social.label} href={social.href} className="transition hover:text-inverseText" aria-label={social.label}>
-              {social.label}
-            </a>
-          ))}
+    <footer className="portfolio-footer" id="contact" data-world-chapter={landing ? "" : undefined}>
+      <div className="site-wrap">
+        <h2 className="display-title">{copy("contactHeading")}</h2>
+        <a className="footer-email" href={`mailto:${profile.email}`} dir="ltr">
+          {profile.email}<ArrowUpRight size={22} aria-hidden="true" />
+        </a>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} {t(profile.name, locale)}</p>
+          <p>{t(profile.location, locale)} <span aria-hidden="true">·</span>{" "}
+            <a href={`tel:${profile.phone.replaceAll(" ", "")}`} dir="ltr">{profile.phone}</a>
+          </p>
+          <a href="#main-content">{copy("backTop")} <ArrowUp size={14} aria-hidden="true" /></a>
         </div>
       </div>
     </footer>

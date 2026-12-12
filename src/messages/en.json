@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Narges Ghalibafan - UI/UX Designer Portfolio",
-    "description": "Premium multilingual portfolio for Narges Ghalibafan, a UI/UX Designer focused on dashboards, fintech platforms, and business digital products."
+    "title": "{name} - UI/UX Designer Portfolio",
+    "description": "Premium multilingual portfolio for {name}, a UI/UX Designer focused on dashboards, fintech platforms, and business digital products."
   },
   "navigation": {
     "home": "Home",
@@ -76,5 +76,57 @@
     "scrollToResume": "Scroll to resume",
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme"
+  },
+  "portfolio": {
+    "identity": "{name} · UI/UX Designer",
+    "heroLine": "From brief",
+    "heroAccent": "to design.",
+    "heroDescription": "I design digital products that make complex work feel simpler, from financial dashboards to AI tools.",
+    "work": "Selected work",
+    "about": "About",
+    "contact": "Contact",
+    "scroll": "Scroll to explore",
+    "intro": "Intro",
+    "workHeading": "Selected work.",
+    "aboutHeading": "Behind the work.",
+    "aboutSummary": "I’m Narges, a UI/UX designer based in Karaj, Iran. I design dashboards, fintech products, and the systems behind them.",
+    "experience": "Experience",
+    "skills": "Practice",
+    "contactHeading": "Let’s talk design.",
+    "backTop": "Back to top",
+    "context": "At a glance",
+    "scope": "Scope",
+    "challenge": "The challenge",
+    "approach": "The approach",
+    "solution": "The design",
+    "identityChapter": "Brand identity",
+    "outcome": "The outcome",
+    "onThisPage": "In this case study",
+    "userActivities": "Key user tasks",
+    "userFlow": "User flow",
+    "uxProcess": "Design process",
+    "decisions": "Key decisions",
+    "designSystem": "Design system",
+    "websiteDesign": "Website structure",
+    "dashboardDesign": "Dashboard design",
+    "responsiveVersions": "Responsive layouts",
+    "visualIdentity": "Visual direction",
+    "deliverables": "Design deliverables",
+    "openImage": "Open full image",
+    "openPdf": "Open PDF",
+    "nextProject": "Next case study",
+    "allProjects": "All case studies",
+    "story": {
+      "inbox": "Sample briefs",
+      "workspace": "POME AI workspace",
+      "briefStage": "Brief",
+      "sketchStage": "Sketch",
+      "designStage": "Design",
+      "brandBrief": "We need a logo about bringing people together.",
+      "siteBrief": "Can our site explain what we do more clearly?",
+      "appBrief": "Help us make our investing app easier to use.",
+      "sketch": "Early wireframe",
+      "preview": "POME AI design"
+    }
   }
 }

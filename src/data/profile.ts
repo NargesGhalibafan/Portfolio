@@ -1,7 +1,7 @@
 import type {Profile} from "@/types";
 
 export const profile: Profile = {
-  name: "Narges Ghalibafan",
+  name: {en: "Narges Ghalibafan", fa: "نرگس قالیبافان", ar: "نرجس قاليبافان"},
   role: {
     en: "UI/UX Designer",
     fa: "طراح UI/UX",

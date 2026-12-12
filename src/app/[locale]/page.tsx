@@ -1,33 +1,75 @@
-import {HeroSection} from "@/components/sections/hero-section";
-import {ResumeSection} from "@/components/sections/resume-section";
-import {SkillsSection} from "@/components/sections/skills-section";
-import {CaseStudiesSection} from "@/components/sections/case-studies-section";
-import {LogosSection} from "@/components/sections/logos-section";
-import {PrintDesignsSection} from "@/components/sections/print-designs-section";
-import {TestimonialsSection} from "@/components/sections/testimonials-section";
-import {ContactSection} from "@/components/sections/contact-section";
-import {isLocale, type Locale} from "@/i18n/routing";
+import Link from "next/link";
+import {ArrowUpRight} from "lucide-react";
+import {getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
+import {SiteFooter} from "@/components/layout/site-footer";
+import {PortfolioIntro} from "@/components/portfolio/portfolio-intro";
+import {PortfolioAbout} from "@/components/portfolio/portfolio-about";
+import type {DeviceStory} from "@/components/portfolio/device-story";
+import {PortfolioWorld} from "@/components/portfolio/portfolio-world";
+import {ProjectCover} from "@/components/portfolio/project-cover";
+import {caseStudies} from "@/data/case-studies";
+import {profile} from "@/data/profile";
+import {pomeai} from "@/data/case-studies/pome-ai";
+import {isLocale, localeDirections} from "@/i18n/routing";
+import {t} from "@/lib/localize";
 
 export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
-  const {locale: rawLocale} = await params;
+  const {locale} = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
 
-  if (!isLocale(rawLocale)) {
-    notFound();
-  }
+  const copy = await getTranslations({locale, namespace: "portfolio"});
+  const common = await getTranslations({locale, namespace: "common"});
+  const heading: [string, string] = [copy("heroLine"), copy("heroAccent")];
 
-  const locale: Locale = rawLocale;
+  const story: DeviceStory = {
+    direction: localeDirections[locale],
+    inbox: copy("story.inbox"),
+    briefs: [copy("story.brandBrief"), copy("story.siteBrief"), copy("story.appBrief")],
+    senders: ["PAKA Recruiting", "Odin Matrix", "POME AI"],
+    workspace: copy("story.workspace"),
+    sketch: copy("story.sketch"),
+    preview: copy("story.preview"),
+    screenshot: pomeai.cover
+  };
 
   return (
-    <main>
-      <HeroSection locale={locale} />
-      <ResumeSection locale={locale} />
-      <SkillsSection locale={locale} />
-      <CaseStudiesSection locale={locale} />
-      <LogosSection locale={locale} />
-      <PrintDesignsSection locale={locale} />
-      <TestimonialsSection locale={locale} />
-      {/*<ContactSection locale={locale} />*/}
-    </main>
+    <PortfolioWorld story={story}>
+      <main id="main-content" tabIndex={-1}>
+        <PortfolioIntro story={story} copy={{
+          identity: copy("identity", {name: t(profile.name, locale)}),
+          heading,
+          description: copy("heroDescription"),
+          work: copy("work"),
+          scroll: copy("scroll"),
+          stages: [copy("story.briefStage"), copy("story.sketchStage"), copy("story.designStage")]
+        }} />
+        <section id="case-studies" className="work-section" data-world-chapter aria-labelledby="work-title">
+          <div className="site-wrap">
+            <h2 className="display-title" id="work-title">{copy("workHeading")}</h2>
+            <div className="work-grid">
+              {caseStudies.map((study) => (
+                <article key={study.slug} className="work-item">
+                  <Link href={`/${locale}/case-studies/${study.slug}`} className="work-link">
+                    <ProjectCover study={study} />
+                    <div className="work-description">
+                      <p className="eyebrow">{t(study.category, locale)}</p>
+                      <h3><bdi>{study.name}</bdi></h3>
+                      <p className="work-summary">{t(study.title, locale)}</p>
+                      <span className="work-cta">
+                        {common("viewProject")}<ArrowUpRight size={17} aria-hidden="true" className="arrow-diagonal" />
+                      </span>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <PortfolioAbout locale={locale} />
+      </main>
+      <SiteFooter locale={locale} landing />
+    </PortfolioWorld>
   );
 }

@@ -1,9 +1,12 @@
-import type {LogoItem} from "@/types";
+import type {CaseBrand} from "@/types";
 
-export const logos: LogoItem[] = [
-  {
-    image: "/Logo/PomeAI-Logo.png",
-    brandName: "POME AI",
+export const brands = {
+  pomeai: {
+    name: "POME AI",
+    mark: {
+      src: "/Logo/PomeAI-Logo.png", width: 1224, height: 519, kind: "brand",
+      alt: {en: "POME AI logo", fa: "لوگوی POME AI", ar: "شعار POME AI"}
+    },
     industry: {en: "Fintech / AI", fa: "فین‌تک / هوش مصنوعی", ar: "فنتك / ذكاء اصطناعي"},
     description: {
       en: "AI-powered investment platform focused on market analysis, intelligent insights, and financial decision support.",
@@ -20,12 +23,14 @@ export const logos: LogoItem[] = [
       fa: "ایجاد هویتی قابل اعتماد و مدرن که نوآوری، هوشمندی و تخصص مالی را منتقل کند و در محصولات دیجیتال و اپلیکیشن‌های موبایل به‌راحتی قابل تشخیص باشد.",
       ar: "بناء هوية موثوقة وحديثة تنقل الابتكار والذكاء والخبرة المالية، وتبقى سهلة التمييز عبر المنتجات الرقمية وتطبيقات الجوال."
     },
-    colorPalette: ["#9D2326", "#111111", "#E8E8E8"],
-    tags: ["AI", "Fintech", "Investment", "Intelligence", "Innovation"]
+    colorPalette: ["#9D2326", "#111111", "#E8E8E8"]
   },
-  {
-    image: "/Logo/AUkacore%20Logo.png",
-    brandName: "AUKACORE",
+  aukacore: {
+    name: "AUKACORE",
+    mark: {
+      src: "/Logo/AUkacore%20Logo.png", width: 1200, height: 1200, kind: "brand",
+      alt: {en: "AUKACORE logo", fa: "لوگوی AUKACORE", ar: "شعار AUKACORE"}
+    },
     industry: {en: "Crypto Payment Infrastructure", fa: "زیرساخت پرداخت رمزارزی", ar: "بنية تحتية لمدفوعات العملات الرقمية"},
     description: {
       en: "Crypto payment infrastructure identity for secure, scalable, and modern financial technology.",
@@ -42,12 +47,14 @@ export const logos: LogoItem[] = [
       fa: "توسعه هویتی مقیاس‌پذیر و قابل تشخیص که اعتماد، امنیت و فناوری مالی مدرن را بازتاب دهد.",
       ar: "تطوير هوية قابلة للتوسع وسهلة التمييز تعكس الثقة والأمان والتقنية المالية الحديثة."
     },
-    colorPalette: ["#5B54F8", "#A78BFA", "#F3F4F6"],
-    tags: ["Blockchain", "Payments", "Security", "Fintech", "Infrastructure"]
+    colorPalette: ["#5B54F8", "#A78BFA", "#F3F4F6"]
   },
-  {
-    image: "/Logo/Paka%20logo.png",
-    brandName: "PAKA Recruiting",
+  paka: {
+    name: "PAKA Recruiting",
+    mark: {
+      src: "/Logo/Paka%20logo.png", width: 251, height: 221, kind: "brand",
+      alt: {en: "PAKA Recruiting logo", fa: "لوگوی PAKA Recruiting", ar: "شعار PAKA Recruiting"}
+    },
     industry: {en: "Recruitment & Talent Solutions", fa: "استخدام و راهکارهای جذب استعداد", ar: "التوظيف وحلول المواهب"},
     description: {
       en: "Recruitment brand identity designed for talent connection, career growth, and professional hiring workflows.",
@@ -64,12 +71,14 @@ export const logos: LogoItem[] = [
       fa: "ایجاد یک برند استخدامی مدرن که حرفه‌ای، قابل نزدیک شدن و قابل توسعه در کاربردهای دیجیتال و چاپی باشد.",
       ar: "إنشاء علامة توظيف حديثة تبدو مهنية وقريبة وقابلة للتوسع عبر التطبيقات الرقمية والمطبوعة."
     },
-    colorPalette: ["#F58220", "#1A1A1A", "#FFFFFF"],
-    tags: ["Recruitment", "Talent", "Career", "Human Resources", "Growth"]
+    colorPalette: ["#F58220", "#1A1A1A", "#FFFFFF"]
   },
-  {
-    image: "/Logo/Odin%20LOGO.png",
-    brandName: "Odin Matrix Technology",
+  odinmatrix: {
+    name: "Odin Matrix Technology",
+    mark: {
+      src: "/Logo/Odin%20LOGO.png", width: 248, height: 172, kind: "brand",
+      alt: {en: "Odin Matrix Technology logo", fa: "لوگوی Odin Matrix Technology", ar: "شعار Odin Matrix Technology"}
+    },
     industry: {en: "AI & Environmental Technology", fa: "هوش مصنوعی و فناوری محیط زیست", ar: "الذكاء الاصطناعي وتكنولوجيا البيئة"},
     description: {
       en: "Technology identity for AI products and environmental protection systems.",
@@ -86,7 +95,6 @@ export const logos: LogoItem[] = [
       fa: "ساخت هویتی متمایز که اعتماد، پایداری، نوآوری و فناوری آینده‌محور را منتقل کند.",
       ar: "بناء هوية مميزة تنقل الثقة والاستدامة والابتكار والتقنية الموجهة للمستقبل."
     },
-    colorPalette: ["#6EDB4B", "#2E9D53", "#101828"],
-    tags: ["Environment", "Technology", "Sustainability", "Innovation", "Protection"]
+    colorPalette: ["#6EDB4B", "#2E9D53", "#101828"]
   }
-];
+} satisfies Record<string, CaseBrand>;

@@ -5,7 +5,8 @@ import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {isLocale, localeDirections, locales, type Locale} from "@/i18n/routing";
 import {SiteHeader} from "@/components/layout/site-header";
-import {SiteFooter} from "@/components/layout/site-footer";
+import {profile} from "@/data/profile";
+import {t as localize} from "@/lib/localize";
 import {ThemeProvider} from "@/components/layout/theme-provider";
 import "../globals.css";
 
@@ -22,17 +23,18 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
   const locale = rawLocale;
   const t = await getTranslations({locale, namespace: "metadata"});
+  const name = localize(profile.name, locale);
 
   return {
     metadataBase: new URL("https://narges-ghalibafan.com"),
-    title: t("title"),
-    description: t("description"),
+    title: t("title", {name}),
+    description: t("description", {name}),
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: t("title", {name}),
+      description: t("description", {name}),
       type: "website",
       locale,
-      images: ["/images/profile/narges.svg"]
+      images: ["/Pome%20AI/Dashboard/Dashboard.png"]
     },
     alternates: {
       languages: {
@@ -62,7 +64,6 @@ export default async function LocaleLayout({children, params}: {children: ReactN
           <NextIntlClientProvider locale={locale} messages={messages}>
             <SiteHeader locale={locale} />
             {children}
-            <SiteFooter locale={locale} />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

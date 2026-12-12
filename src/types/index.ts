@@ -3,7 +3,7 @@ import type {Locale} from "@/i18n/routing";
 export type LocalizedText = Record<Locale, string>;
 
 export interface Profile {
-  name: string;
+  name: LocalizedText;
   role: LocalizedText;
   tagline: LocalizedText;
   summary: LocalizedText;
@@ -37,72 +37,59 @@ export interface SkillGroup {
 
 export interface CaseStudy {
   slug: string;
+  name: string;
   title: LocalizedText;
   category: LocalizedText;
-  description: LocalizedText;
-  overview: LocalizedText;
-  problem: LocalizedText;
+  summary: LocalizedText;
+  context: LocalizedText;
   role: LocalizedText;
-  responsibilities: LocalizedText[];
-  userActivities: LocalizedText[];
-  userFlow: LocalizedText[];
-  uxProcess: LocalizedText[];
-  informationArchitecture: LocalizedText;
-  designSystem: LocalizedText;
-  designSystemItems: LocalizedText[];
-  visualIdentity: LocalizedText;
-  visualIdentityItems: LocalizedText[];
-  websiteDesign: LocalizedText;
-  websiteStructure: LocalizedText[];
-  dashboardDesign: LocalizedText;
-  dashboardSections: LocalizedText[];
-  responsiveVersions: LocalizedText[];
-  keyUxDecisions: LocalizedText[];
-  outcome: LocalizedText;
-  outcomeAchievements: LocalizedText[];
+  scope: LocalizedText[];
   skills: string[];
-  images: string[];
-  showcaseImages: ShowcaseImage[];
-  desktopScreenshots: string[];
-  mobileScreenshots: string[];
-  logo: string;
-  tags: string[];
+  tint: string;
+  cover: CaseMedia;
+  art: {backdrop: string; companion?: CaseMedia};
+  chapters: CaseChapter[];
 }
 
-export interface ShowcaseImage {
+export interface CaseChapter {
+  id: "challenge" | "approach" | "solution" | "identity" | "outcome";
+  body?: LocalizedText;
+  details?: CaseDetail[];
+  media?: CaseMedia[];
+  brand?: CaseBrand;
+  deliverables?: LocalizedText[];
+}
+
+export interface CaseDetail {
+  title: "userActivities" | "userFlow" | "uxProcess" | "decisions" | "designSystem" |
+    "websiteDesign" | "dashboardDesign" | "responsiveVersions" | "visualIdentity";
+  body?: LocalizedText;
+  items: LocalizedText[];
+  ordered?: boolean;
+}
+
+export interface CaseMedia {
   src: string;
   alt: LocalizedText;
   width: number;
   height: number;
-  device: "macbook" | "iphone";
+  kind: "screen" | "mobile" | "brand" | "print";
+  original?: string;
+  download?: string;
 }
 
-export interface LogoItem {
-  image: string;
-  brandName: string;
+export interface CaseBrand {
+  name: string;
   industry: LocalizedText;
   description: LocalizedText;
   concept: LocalizedText;
   designGoal: LocalizedText;
   colorPalette: string[];
-  tags: string[];
-}
-
-export interface PrintDesign {
-  title: LocalizedText;
-  type: LocalizedText;
-  image: string;
-  description: LocalizedText;
-  tags: string[];
+  mark: CaseMedia;
 }
 
 export interface Testimonial {
   name: string;
   role: LocalizedText;
   quote: LocalizedText;
-}
-
-export interface NavigationItem {
-  labelKey: string;
-  href: string;
 }
