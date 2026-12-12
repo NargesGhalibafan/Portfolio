@@ -1,125 +1,34 @@
 # Narges Ghalibafan Portfolio
 
-Premium multilingual portfolio website for Narges Ghalibafan, built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and next-intl.
+A multilingual UI/UX portfolio built with Next.js, TypeScript, Three.js, and next-intl. English, Persian, and Arabic share the same case-study data and routes. Persian and Arabic use right-to-left layouts.
 
-## Tech Stack
-
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- next-intl
-- English, Persian, and Arabic
-- RTL support for Persian and Arabic
-
-## Run Locally
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000/en`.
+Open [the English homepage](http://localhost:3000/en).
 
-For production:
+For a production build, run `npm run build` and then `npm run start`.
 
-```bash
-npm run build
-npm run start
-```
+## Edit a case study
 
-## Content Architecture
+Add or edit a typed case-study file in `src/data/case-studies/` and register it in `src/data/case-studies.ts`. The registry sets the order of the work gallery and the next-project links. Each study has a localized headline and summary, project context, role and scope, and ordered chapters with supporting decisions, media, or deliverables.
 
-All portfolio content is stored in TypeScript data files under `src/data`. Text fields that need translation use this shape:
+The same data generates `/{locale}/case-studies/{slug}` in all three languages. Use `{en, fa, ar}` for localized text. Shared UI labels live in `src/messages/`.
 
-```ts
-title: {
-  en: "English text",
-  fa: "متن فارسی",
-  ar: "النص العربي"
-}
-```
+Add logos, brand palettes, print pieces, and social designs to their project's relevant chapter. Each media entry takes the display asset, its dimensions, and localized alt text. Long screenshots can use a cropped preview with an `original` link. Set `download` for accompanying PDFs.
 
-Shared interfaces live in `src/types/index.ts`.
+## Edit the project covers
 
-## Add a Case Study
+Each study's `art.backdrop` is the cover's studio backdrop. The `cover` asset supplies the actual product screen or logo. Set `art.companion` to add a secondary screen.
 
-Edit `src/data/case-studies.ts` and add a new object to `caseStudies`.
+## Edit the landing scene
 
-Required fields include:
+`src/components/portfolio/portfolio-world.tsx` maps native scroll progress to the intro, work, about, and contact sections. `device-scene.ts` animates the laptop hinge, tablet, pencil, and camera. `device-screens.ts` draws the localized sample briefs and supplies the same sketch path to the screen and pencil. The photographic device fallback covers reduced motion and unavailable WebGL.
 
-- `slug`
-- `title`
-- `category`
-- `description`
-- `overview`
-- `problem`
-- `role`
-- `responsibilities`
-- `uxProcess`
-- `informationArchitecture`
-- `designSystem`
-- `keyUxDecisions`
-- `outcome`
-- `skills`
-- `images`
-- `desktopScreenshots`
-- `mobileScreenshots`
-- `logo`
-- `tags`
+The device assets live in `public/images/portfolio/hardware/`. The Space Black MacBook Pro M4 scene uses cropped product imagery for the [keyboard deck](https://www.idealo.de/preisvergleich/OffersOfProduct/205028680_-macbook-pro-14-m4-space-schwarz-mw2u3d-a-apple.html) and [lid](https://img.mta.ua/image/data/foto/z183/183357/photos/Apple-MacBook-Pro-14-M4-24GB512GB-48-Space-Black-04.jpg). The iPad is adapted from [Apple’s Space Black iPad Pro AR model](https://www.apple.com/ipad-pro/), with a live canvas bound to the display. The pencil surface and the static iPad photograph come from the [Apple Store](https://www.apple.com/shop/product/mx2d3am/a/apple-pencil-pro) and [Apple Newsroom](https://www.apple.com/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/).
 
-The dynamic page is generated automatically at:
-
-```text
-/{locale}/case-studies/{slug}
-```
-
-Place real assets in `public/images/case-studies/{slug}/`. The included SVG files are placeholders and can be replaced with PNG, JPG, or WebP screenshots.
-
-## Add a Logo
-
-Edit `src/data/logos.ts` and add a new object to `logos`.
-
-Each logo supports:
-
-- `image`
-- `brandName`
-- `industry`
-- `concept`
-- `colorPalette`
-- `tags`
-
-Place logo assets in `public/images/logos/`.
-
-## Add Brochure, Flyer, or Social Items
-
-Edit `src/data/print-designs.ts` and add a new object to `printDesigns`.
-
-Each item supports:
-
-- `title`
-- `type`
-- `image`
-- `description`
-- `tags`
-
-Place assets in `public/images/print-designs/`.
-
-## Add Translations
-
-Static UI labels live in:
-
-- `src/messages/en.json`
-- `src/messages/fa.json`
-- `src/messages/ar.json`
-
-Data-driven content translations live directly in the TypeScript files in `src/data`.
-
-## Key Files
-
-- `src/app/[locale]/page.tsx` - localized homepage
-- `src/app/[locale]/case-studies/[slug]/page.tsx` - dynamic case study page
-- `src/components/sections` - homepage sections
-- `src/components/mockups` - CSS MacBook and iPhone frames
-- `src/components/motion` - Framer Motion primitives
-- `src/i18n/routing.ts` - locale and direction settings
+Persian and Arabic use the self-hosted Vazirmatn variable font. Its license is stored in `public/fonts/vazirmatn/OFL.txt`.
