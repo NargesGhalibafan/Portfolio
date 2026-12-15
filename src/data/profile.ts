@@ -22,8 +22,6 @@ export const profile: Profile = {
     fa: "کرج، ایران",
     ar: "كرج، إيران"
   },
-  email: "n.ghalibafan72@gmail.com",
-  phone: "+98 938 866 9735",
   languages: {
     en: "Persian (Native), English (B1 - Professional Working Proficiency)",
     fa: "فارسی، زبان مادری | انگلیسی، سطح B1",

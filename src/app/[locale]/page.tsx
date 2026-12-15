@@ -12,7 +12,8 @@ import {ProjectCover} from "@/components/portfolio/project-cover";
 import {caseStudies} from "@/data/case-studies";
 import {pomeai} from "@/data/case-studies/pome-ai";
 import {isLocale, localeDirections} from "@/i18n/routing";
-import {contactHref, parseContactMode} from "@/lib/contact";
+import {contactHref} from "@/lib/contact";
+import {parseContactMode} from "@/lib/server-contact";
 import {t} from "@/lib/localize";
 
 export default async function HomePage({params, searchParams}: {

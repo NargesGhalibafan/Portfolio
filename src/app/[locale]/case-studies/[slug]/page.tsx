@@ -9,7 +9,8 @@ import {SiteHeader} from "@/components/layout/site-header";
 import {ProjectCover} from "@/components/portfolio/project-cover";
 import {caseStudies} from "@/data/case-studies";
 import {isLocale, locales} from "@/i18n/routing";
-import {contactHref, parseContactMode} from "@/lib/contact";
+import {contactHref} from "@/lib/contact";
+import {parseContactMode} from "@/lib/server-contact";
 import {formatSkills} from "@/lib/labels";
 import {t} from "@/lib/localize";
 

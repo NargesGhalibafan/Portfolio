@@ -8,8 +8,6 @@ export interface Profile {
   tagline: LocalizedText;
   summary: LocalizedText;
   location: LocalizedText;
-  email: string;
-  phone: string;
   languages: LocalizedText;
   image: string;
   resumeUrl: string;

@@ -8,7 +8,8 @@ import {SiteFooter} from "@/components/layout/site-footer";
 import {SiteHeader} from "@/components/layout/site-header";
 import {logoProjects} from "@/data/logo-projects";
 import {isLocale, locales} from "@/i18n/routing";
-import {contactHref, parseContactMode} from "@/lib/contact";
+import {contactHref} from "@/lib/contact";
+import {parseContactMode} from "@/lib/server-contact";
 import {t} from "@/lib/localize";
 
 type Params = Promise<{locale: string}>;
