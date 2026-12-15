@@ -4,10 +4,11 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useTranslations} from "next-intl";
 import {locales, type Locale} from "@/i18n/routing";
+import {contactHref, type ContactMode} from "@/lib/contact";
 
 const names = {en: "English", fa: "فارسی", ar: "العربية"};
 
-export function LanguageSwitcher({locale}: {locale: Locale}) {
+export function LanguageSwitcher({locale, contact}: {locale: Locale; contact: ContactMode}) {
   const pathname = usePathname();
   const t = useTranslations();
 
@@ -16,7 +17,7 @@ export function LanguageSwitcher({locale}: {locale: Locale}) {
       {locales.map((item) => (
         <Link
           key={item}
-          href={`/${item}${pathname.slice(locale.length + 1)}`}
+          href={contactHref(`/${item}${pathname.slice(locale.length + 1)}`, contact)}
           hrefLang={item}
           lang={item}
           aria-label={names[item]}

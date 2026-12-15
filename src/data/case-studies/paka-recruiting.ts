@@ -8,13 +8,13 @@ export const pakaRecruiting: CaseStudy = {
   name: "PAKA Recruiting",
   title: {
     en: "A visual identity built around connection",
-    fa: "هویت بصری با محوریت ارتباط",
+    fa: "یک نشان برای پیوند کارجو و کارفرما",
     ar: "هوية بصرية تتمحور حول التواصل"
   },
   category: brand.industry,
   summary: {
     en: "A recruitment identity that uses a folded ribbon to connect the ideas of opportunity and career growth.",
-    fa: "هویت یک برند استخدامی که با روبانی تاخورده، فرصت شغلی و رشد حرفه‌ای را به هم پیوند می‌دهد.",
+    fa: "روبانی تاخورده که به شکل حرف P درآمده، پایهٔ هویت بصری این برند کاریابی است. شکل روبان به ارتباط میان کارجو و کارفرما و مسیر رشد شغلی اشاره دارد.",
     ar: "هوية توظيف تستخدم شريطًا مطويًا للربط بين الفرص والنمو المهني."
   },
   context: brand.description,
@@ -39,12 +39,12 @@ export const pakaRecruiting: CaseStudy = {
       id: "outcome",
       body: {
         en: "The identity pairs the folded-ribbon mark with a palette of orange, charcoal, and white for digital and print use.",
-        fa: "در هویت نهایی، نشان روبانی با پالت نارنجی، زغالی و سفید برای کاربرد دیجیتال و چاپی همراه شده است.",
+        fa: "در طرح نهایی، نشان روبانی با رنگ‌های نارنجی، زغالی و سفید همراه شده تا هویت برند در نسخه‌های دیجیتال و چاپی یکدست بماند.",
         ar: "تجمع الهوية النهائية بين رمز الشريط المطوي ولوحة برتقالية وفحمية وبيضاء للاستخدام الرقمي والمطبوع."
       },
       deliverables: [
         {en: "Primary logo and wordmark", fa: "لوگو و نشان نوشتاری", ar: "الشعار الرئيسي والشعار الكتابي"},
-        {en: "Brand color palette", fa: "پالت رنگ برند", ar: "لوحة ألوان العلامة"}
+        {en: "Brand color palette", fa: "مجموعهٔ رنگ‌های برند", ar: "لوحة ألوان العلامة"}
       ]
     }
   ]

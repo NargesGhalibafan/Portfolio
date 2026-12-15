@@ -47,12 +47,12 @@ export interface CaseStudy {
   skills: string[];
   tint: string;
   cover: CaseMedia;
-  art: {backdrop: string; companion?: CaseMedia};
+  art?: {backdrop: string; companion?: CaseMedia};
   chapters: CaseChapter[];
 }
 
 export interface CaseChapter {
-  id: "challenge" | "approach" | "solution" | "identity" | "outcome";
+  id: "challenge" | "approach" | "solution" | "business" | "promoters" | "operations" | "identity" | "outcome";
   body?: LocalizedText;
   details?: CaseDetail[];
   media?: CaseMedia[];
@@ -74,6 +74,7 @@ export interface CaseMedia {
   width: number;
   height: number;
   kind: "screen" | "mobile" | "brand" | "print";
+  background?: "light" | "dark";
   original?: string;
   download?: string;
 }
@@ -89,7 +90,7 @@ export interface CaseBrand {
 }
 
 export interface Testimonial {
-  name: string;
+  name: LocalizedText;
   role: LocalizedText;
   quote: LocalizedText;
 }

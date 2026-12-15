@@ -4,7 +4,6 @@ import {NextIntlClientProvider} from "next-intl";
 import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {isLocale, localeDirections, locales, type Locale} from "@/i18n/routing";
-import {SiteHeader} from "@/components/layout/site-header";
 import {profile} from "@/data/profile";
 import {t as localize} from "@/lib/localize";
 import {ThemeProvider} from "@/components/layout/theme-provider";
@@ -62,7 +61,6 @@ export default async function LocaleLayout({children, params}: {children: ReactN
       <body>
         <ThemeProvider>
           <NextIntlClientProvider locale={locale} messages={messages}>
-            <SiteHeader locale={locale} />
             {children}
           </NextIntlClientProvider>
         </ThemeProvider>

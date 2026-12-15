@@ -77,8 +77,14 @@
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme"
   },
+  "logoGallery": {
+    "title": "Logo design",
+    "description": "A collection of visual identities, with the idea behind each mark, its colors, and variations for different uses.",
+    "index": "Logo projects",
+    "colors": "Brand colors",
+    "variants": "Logo variations"
+  },
   "portfolio": {
-    "identity": "{name} · UI/UX Designer",
     "heroLine": "From brief",
     "heroAccent": "to design.",
     "heroDescription": "I design digital products that make complex work feel simpler, from financial dashboards to AI tools.",
@@ -89,7 +95,7 @@
     "intro": "Intro",
     "workHeading": "Selected work.",
     "aboutHeading": "Behind the work.",
-    "aboutSummary": "I’m Narges, a UI/UX designer based in Karaj, Iran. I design dashboards, fintech products, and the systems behind them.",
+    "aboutSummary": "I’m Narges, a UI/UX designer{contact, select, on { based in {location}} other {}}. I design dashboards, fintech products, and the systems behind them.",
     "experience": "Experience",
     "skills": "Practice",
     "contactHeading": "Let’s talk design.",
@@ -99,6 +105,9 @@
     "challenge": "The challenge",
     "approach": "The approach",
     "solution": "The design",
+    "business": "Campaign setup for businesses",
+    "promoters": "Finding work as a promoter",
+    "operations": "Platform oversight for admins",
     "identityChapter": "Brand identity",
     "outcome": "The outcome",
     "onThisPage": "In this case study",

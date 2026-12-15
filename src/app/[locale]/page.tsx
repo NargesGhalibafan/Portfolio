@@ -3,22 +3,27 @@ import {ArrowUpRight} from "lucide-react";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {SiteFooter} from "@/components/layout/site-footer";
+import {SiteHeader} from "@/components/layout/site-header";
 import {PortfolioIntro} from "@/components/portfolio/portfolio-intro";
 import {PortfolioAbout} from "@/components/portfolio/portfolio-about";
 import type {DeviceStory} from "@/components/portfolio/device-story";
 import {PortfolioWorld} from "@/components/portfolio/portfolio-world";
 import {ProjectCover} from "@/components/portfolio/project-cover";
 import {caseStudies} from "@/data/case-studies";
-import {profile} from "@/data/profile";
 import {pomeai} from "@/data/case-studies/pome-ai";
 import {isLocale, localeDirections} from "@/i18n/routing";
+import {contactHref, parseContactMode} from "@/lib/contact";
 import {t} from "@/lib/localize";
 
-export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
+export default async function HomePage({params, searchParams}: {
+  params: Promise<{locale: string}>;
+  searchParams: Promise<{contact?: string | string[]}>;
+}) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
 
+  const contact = parseContactMode((await searchParams).contact);
   const copy = await getTranslations({locale, namespace: "portfolio"});
   const common = await getTranslations({locale, namespace: "common"});
   const heading: [string, string] = [copy("heroLine"), copy("heroAccent")];
@@ -35,41 +40,42 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
   };
 
   return (
-    <PortfolioWorld story={story}>
-      <main id="main-content" tabIndex={-1}>
-        <PortfolioIntro story={story} copy={{
-          identity: copy("identity", {name: t(profile.name, locale)}),
-          heading,
-          description: copy("heroDescription"),
-          work: copy("work"),
-          scroll: copy("scroll"),
-          stages: [copy("story.briefStage"), copy("story.sketchStage"), copy("story.designStage")]
-        }} />
-        <section id="case-studies" className="work-section" data-world-chapter aria-labelledby="work-title">
-          <div className="site-wrap">
-            <h2 className="display-title" id="work-title">{copy("workHeading")}</h2>
-            <div className="work-grid">
-              {caseStudies.map((study) => (
-                <article key={study.slug} className="work-item">
-                  <Link href={`/${locale}/case-studies/${study.slug}`} className="work-link">
-                    <ProjectCover study={study} />
-                    <div className="work-description">
-                      <p className="eyebrow">{t(study.category, locale)}</p>
-                      <h3><bdi>{study.name}</bdi></h3>
-                      <p className="work-summary">{t(study.title, locale)}</p>
-                      <span className="work-cta">
-                        {common("viewProject")}<ArrowUpRight size={17} aria-hidden="true" className="arrow-diagonal" />
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              ))}
+    <>
+      <SiteHeader locale={locale} contact={contact} />
+      <PortfolioWorld story={story}>
+        <main id="main-content" tabIndex={-1}>
+          <PortfolioIntro story={story} copy={{
+            heading,
+            description: copy("heroDescription"),
+            work: copy("work"),
+            scroll: copy("scroll"),
+            stages: [copy("story.briefStage"), copy("story.sketchStage"), copy("story.designStage")]
+          }} />
+          <section id="case-studies" className="work-section" data-world-chapter aria-labelledby="work-title">
+            <div className="site-wrap">
+              <h2 className="display-title" id="work-title">{copy("workHeading")}</h2>
+              <div className="work-grid">
+                {caseStudies.map((study) => (
+                  <article key={study.slug} className="work-item">
+                    <Link href={contactHref(`/${locale}/case-studies/${study.slug}`, contact)} className="work-link">
+                      <ProjectCover study={study} />
+                      <div className="work-description">
+                        <h3><bdi>{study.name}</bdi></h3>
+                        <p className="work-summary">{t(study.title, locale)}</p>
+                        <span className="work-cta">
+                          {common("viewProject")}<ArrowUpRight size={17} aria-hidden="true" className="arrow-diagonal" />
+                        </span>
+                      </div>
+                    </Link>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-        <PortfolioAbout locale={locale} />
-      </main>
-      <SiteFooter locale={locale} landing />
-    </PortfolioWorld>
+          </section>
+          <PortfolioAbout locale={locale} contact={contact} />
+        </main>
+        <SiteFooter locale={locale} contact={contact} landing />
+      </PortfolioWorld>
+    </>
   );
 }

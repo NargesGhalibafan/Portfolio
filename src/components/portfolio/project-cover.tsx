@@ -4,6 +4,18 @@ import type {CaseStudy} from "@/types";
 export function ProjectCover({study, alt = "", preload = false}: {study: CaseStudy; alt?: string; preload?: boolean}) {
   const {cover, art} = study;
 
+  if (!art) {
+    return (
+      <div className="project-cover project-cover--flat" data-study={study.slug}>
+        <Image
+          src={cover.src} alt={alt} width={cover.width} height={cover.height}
+          preload={preload}
+          sizes={preload ? "(max-width: 760px) 94vw, 90vw" : "(max-width: 760px) 94vw, 64vw"}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="project-cover" style={{backgroundColor: study.tint}} data-kind={cover.kind} data-study={study.slug}>
       <Image

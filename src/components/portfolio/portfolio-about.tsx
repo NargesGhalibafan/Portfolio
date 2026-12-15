@@ -6,9 +6,11 @@ import {profile} from "@/data/profile";
 import {skillGroups} from "@/data/skills";
 import {testimonials} from "@/data/testimonials";
 import type {Locale} from "@/i18n/routing";
+import type {ContactMode} from "@/lib/contact";
+import {formatSkills} from "@/lib/labels";
 import {t} from "@/lib/localize";
 
-export async function PortfolioAbout({locale}: {locale: Locale}) {
+export async function PortfolioAbout({locale, contact}: {locale: Locale; contact: ContactMode}) {
   const copy = await getTranslations({locale});
 
   return (
@@ -17,7 +19,10 @@ export async function PortfolioAbout({locale}: {locale: Locale}) {
         <div className="about-heading">
           <div>
             <h2 className="display-title" id="about-title">{copy("portfolio.aboutHeading")}</h2>
-            <p>{copy("portfolio.aboutSummary")}</p>
+            <p>{copy("portfolio.aboutSummary", {
+              contact: contact ? "on" : "off",
+              location: contact ? t(profile.location, locale) : ""
+            })}</p>
           </div>
           <Image
             src={profile.image} alt={t(profile.name, locale)} width={1199} height={1312}
@@ -47,7 +52,7 @@ export async function PortfolioAbout({locale}: {locale: Locale}) {
                 {skillGroups.map((group) => (
                   <div key={group.title.en}>
                     <h4>{t(group.title, locale)}</h4>
-                    <p>{group.skills.join(" · ")}</p>
+                    <p>{formatSkills(group.skills, locale)}</p>
                   </div>
                 ))}
               </div>
@@ -57,9 +62,9 @@ export async function PortfolioAbout({locale}: {locale: Locale}) {
             <h3 className="eyebrow">{copy("common.testimonials")}</h3>
             <div>
               {testimonials.map((item) => (
-                <blockquote key={item.name}>
+                <blockquote key={item.name.en}>
                   <p>“{t(item.quote, locale)}”</p>
-                  <footer>{item.name} <span>· {t(item.role, locale)}</span></footer>
+                  <footer>{t(item.name, locale)} <span>· {t(item.role, locale)}</span></footer>
                 </blockquote>
               ))}
             </div>

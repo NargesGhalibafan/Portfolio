@@ -5,9 +5,12 @@ import {ArrowDown, ArrowLeft, ArrowUpRight, Plus} from "lucide-react";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import type {Metadata} from "next";
 import {SiteFooter} from "@/components/layout/site-footer";
+import {SiteHeader} from "@/components/layout/site-header";
 import {ProjectCover} from "@/components/portfolio/project-cover";
 import {caseStudies} from "@/data/case-studies";
 import {isLocale, locales} from "@/i18n/routing";
+import {contactHref, parseContactMode} from "@/lib/contact";
+import {formatSkills} from "@/lib/labels";
 import {t} from "@/lib/localize";
 
 type PageParams = {locale: string; slug: string};
@@ -35,7 +38,10 @@ export async function generateMetadata({params}: {params: Promise<PageParams>}):
   };
 }
 
-export default async function CaseStudyPage({params}: {params: Promise<PageParams>}) {
+export default async function CaseStudyPage({params, searchParams}: {
+  params: Promise<PageParams>;
+  searchParams: Promise<{contact?: string | string[]}>;
+}) {
   const {locale, slug} = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
@@ -44,6 +50,8 @@ export default async function CaseStudyPage({params}: {params: Promise<PageParam
   const study = caseStudies[index];
   if (!study) notFound();
 
+  const contact = parseContactMode((await searchParams).contact);
+  const home = contactHref(`/${locale}`, contact);
   const next = caseStudies[(index + 1) % caseStudies.length];
   const copy = await getTranslations({locale, namespace: "portfolio"});
   const common = await getTranslations({locale, namespace: "common"});
@@ -51,17 +59,15 @@ export default async function CaseStudyPage({params}: {params: Promise<PageParam
 
   return (
     <>
+      <SiteHeader locale={locale} contact={contact} />
       <main id="main-content" className="case-page" tabIndex={-1}>
         <div className="case-opening">
           <div className="site-wrap">
-            <Link className="case-back" href={`/${locale}#case-studies`}>
+            <Link className="case-back" href={`${home}#case-studies`}>
               <ArrowLeft size={17} aria-hidden="true" className="arrow-inline" />{copy("allProjects")}
             </Link>
             <div className="case-head">
-              <div>
-                <p className="eyebrow"><span dir="auto">{study.name}</span> <span aria-hidden="true">/</span> {t(study.category, locale)}</p>
-                <h1 className="display-title">{t(study.title, locale)}</h1>
-              </div>
+              <h1 className="display-title">{t(study.title, locale)}</h1>
               <p className="case-summary">{t(study.summary, locale)}</p>
             </div>
             <ProjectCover study={study} alt={t(study.cover.alt, locale)} preload />
@@ -85,8 +91,8 @@ export default async function CaseStudyPage({params}: {params: Promise<PageParam
               <p className="case-body">{t(study.context, locale)}</p>
               <dl className="case-facts">
                 <div><dt>{common("role")}</dt><dd>{t(study.role, locale)}</dd></div>
-                <div><dt>{copy("scope")}</dt><dd>{study.scope.map((item) => t(item, locale)).join(" · ")}</dd></div>
-                <div><dt>{copy("skills")}</dt><dd>{study.skills.join(" · ")}</dd></div>
+                <div><dt>{copy("scope")}</dt><dd>{study.scope.map((item) => t(item, locale)).join(locale === "fa" ? "، " : " · ")}</dd></div>
+                <div><dt>{copy("skills")}</dt><dd>{formatSkills(study.skills, locale)}</dd></div>
               </dl>
             </section>
 
@@ -129,7 +135,7 @@ export default async function CaseStudyPage({params}: {params: Promise<PageParam
                 {media && (
                   <div className="case-media-grid">
                     {media.map((item) => (
-                      <figure key={item.src} className="case-media" data-kind={item.kind}>
+                      <figure key={item.src} className="case-media" data-kind={item.kind} data-background={item.background}>
                         <a href={item.original ?? item.src} target="_blank" rel="noopener noreferrer"
                           className="case-media-image" aria-label={`${copy("openImage")} · ${t(item.alt, locale)}`}>
                           <Image
@@ -162,13 +168,13 @@ export default async function CaseStudyPage({params}: {params: Promise<PageParam
         </div>
 
         <div className="case-next">
-          <Link className="site-wrap" href={`/${locale}/case-studies/${next.slug}`}>
-            <div><p className="eyebrow">{copy("nextProject")}</p><p className="display-title" dir="auto">{next.name}</p></div>
+          <Link className="site-wrap" href={contactHref(`/${locale}/case-studies/${next.slug}`, contact)}>
+            <p className="display-title" dir="auto"><span className="sr-only">{copy("nextProject")} </span>{next.name}</p>
             <ArrowUpRight aria-hidden="true" className="arrow-diagonal" />
           </Link>
         </div>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} contact={contact} />
     </>
   );
 }
