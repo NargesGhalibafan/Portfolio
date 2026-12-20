@@ -1,8 +1,10 @@
 import Image from "next/image";
-import type {CaseStudy} from "@/types";
+import type {CaseMedia, CaseStudy} from "@/types";
 
-export function ProjectCover({study, alt = "", preload = false}: {study: CaseStudy; alt?: string; preload?: boolean}) {
-  const {cover, art} = study;
+export function ProjectCover({study, cover = study.cover, alt = "", preload = false}: {
+  study: CaseStudy; cover?: CaseMedia; alt?: string; preload?: boolean;
+}) {
+  const {art} = study;
 
   if (!art) {
     return (

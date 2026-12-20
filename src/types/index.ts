@@ -67,6 +67,7 @@ export interface CaseDetail {
 }
 
 export interface CaseMedia {
+  anchor?: string;
   src: string;
   alt: LocalizedText;
   width: number;

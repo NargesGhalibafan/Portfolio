@@ -22,6 +22,7 @@ export function PortfolioWorld({story, children}: {story: DeviceStory; children:
     let generation = 0;
     let frame = 0;
     let sceneProgress = 0;
+    let lastScrollTime = -Infinity;
 
     function measure() {
       const viewport = window.innerHeight;
@@ -56,6 +57,7 @@ export function PortfolioWorld({story, children}: {story: DeviceStory; children:
     }
 
     function queuePaint() {
+      lastScrollTime = performance.now();
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
@@ -70,7 +72,9 @@ export function PortfolioWorld({story, children}: {story: DeviceStory; children:
       if (motion.matches) return;
       void import("./device-scene").then(async ({mountDeviceScene}) => {
         if (generation !== current || !surface) return;
-        const loaded = await mountDeviceScene(surface, story, () => sceneProgress, () => generation === current);
+        const loaded = await mountDeviceScene(
+          surface, story, () => sceneProgress, () => performance.now() - lastScrollTime < 120, () => generation === current
+        );
         if (generation === current) scene = loaded;
         else loaded?.dispose();
       }).catch(() => {

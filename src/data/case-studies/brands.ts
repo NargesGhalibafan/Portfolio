@@ -28,7 +28,7 @@ export const brands = {
   aukacore: {
     name: "AUKACORE",
     mark: {
-      src: "/Logo/AUkacore%20Logo.png", width: 1200, height: 1200, kind: "brand",
+      src: "/Logo/aukacore-symbol-purple.svg", width: 320, height: 347, kind: "brand", background: "light",
       alt: {en: "AUKACORE logo", fa: "لوگوی AUKACORE", ar: "شعار AUKACORE"}
     },
     industry: {en: "Crypto Payment Infrastructure", fa: "زیرساخت پرداخت رمزارزی", ar: "بنية تحتية لمدفوعات العملات الرقمية"},

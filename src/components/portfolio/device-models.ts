@@ -3,34 +3,44 @@ import {
   PlaneGeometry, SRGBColorSpace, TextureLoader, type Material, type Texture
 } from "three";
 import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
-import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 import {hardwarePath} from "./device-story";
 
-export async function loadDeviceHardware() {
-  const loader = new TextureLoader();
-  const [deck, lid, pencil, model] = await Promise.all([
-    loader.loadAsync(`${hardwarePath}/macbook-m4-keyboard.webp`),
-    loader.loadAsync(`${hardwarePath}/macbook-m4-lid.webp`),
-    loader.loadAsync(`${hardwarePath}/apple-pencil-pro.webp`),
-    new GLTFLoader().loadAsync(`${hardwarePath}/ipad-pro-space-black.glb`)
-  ]);
-
-  for (const texture of [deck, lid, pencil]) {
-    texture.colorSpace = SRGBColorSpace;
-    texture.anisotropy = 8;
-  }
-
-  return {deck, lid, pencil, tablet: model.scene};
+async function loadPhoto(file: string) {
+  const texture = await new TextureLoader().loadAsync(hardwarePath + "/" + file);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 8;
+  return texture;
 }
 
-type Hardware = Awaited<ReturnType<typeof loadDeviceHardware>>;
+export async function loadLaptopHardware() {
+  const [deck, lid] = await Promise.allSettled([
+    loadPhoto("macbook-m4-keyboard.webp"),
+    loadPhoto("macbook-m4-lid.webp")
+  ]);
+  if (deck.status === "fulfilled" && lid.status === "fulfilled") {
+    return {deck: deck.value, lid: lid.value};
+  }
+  if (deck.status === "fulfilled") deck.value.dispose();
+  if (lid.status === "fulfilled") lid.value.dispose();
+  throw Error("The laptop textures could not be loaded");
+}
 
-const aluminum = new MeshStandardMaterial({color: "#27272b", metalness: 0.82, roughness: 0.39});
-const edge = new MeshStandardMaterial({color: "#343439", metalness: 0.75, roughness: 0.33});
-const recess = new MeshStandardMaterial({color: "#101014", metalness: 0.24, roughness: 0.58});
-const glass = new MeshStandardMaterial({color: "#0a0a0d", metalness: 0.04, roughness: 0.6});
-const ceramic = new MeshStandardMaterial({color: "#eee7de", metalness: 0.08, roughness: 0.32});
+export async function fetchTabletModel(signal: AbortSignal) {
+  const response = await fetch(hardwarePath + "/ipad-pro-space-black.glb", {signal});
+  if (!response.ok) throw Error("The iPad model could not be downloaded");
+  return response.arrayBuffer();
+}
+
+export async function parseTabletModel(buffer: ArrayBuffer) {
+  const {GLTFLoader} = await import("three/addons/loaders/GLTFLoader.js");
+  const model = await new GLTFLoader().parseAsync(buffer, hardwarePath + "/");
+  return model.scene;
+}
+
+export function loadPencilTexture() {
+  return loadPhoto("apple-pencil-pro.webp");
+}
 
 function body(parent: Group, material: Material, dimensions: [number, number, number], radius: number, x: number, y: number, z: number) {
   const part = new Mesh(new RoundedBoxGeometry(...dimensions, 3, radius), material);
@@ -48,7 +58,11 @@ function photo(parent: Group, texture: Texture, width: number, height: number, a
   return surface;
 }
 
-export function laptopModel(texture: Texture, hardware: Hardware) {
+export function laptopModel(texture: Texture, hardware: Awaited<ReturnType<typeof loadLaptopHardware>>) {
+  const aluminum = new MeshStandardMaterial({color: "#27272b", metalness: 0.82, roughness: 0.39});
+  const edge = new MeshStandardMaterial({color: "#343439", metalness: 0.75, roughness: 0.33});
+  const recess = new MeshStandardMaterial({color: "#101014", metalness: 0.24, roughness: 0.58});
+  const glass = new MeshStandardMaterial({color: "#0a0a0d", metalness: 0.04, roughness: 0.6});
   const base = new Group();
   body(base, aluminum, [4.85, 0.15, 3.435], 0.069, 0, 0, 0);
   body(base, edge, [4.807, 0.037, 3.393], 0.018, 0, 0.058, 0);
@@ -73,8 +87,7 @@ export function laptopModel(texture: Texture, hardware: Hardware) {
   return {base, lid};
 }
 
-export function tabletModel(texture: Texture, hardware: Hardware) {
-  const tablet = hardware.tablet;
+export function tabletModel(texture: Texture, tablet: Group) {
   const screen = tablet.getObjectByName("LiveDisplay");
   if (!(screen instanceof Mesh)) throw Error("The iPad asset is missing its display surface");
   const originalMaterial = screen.material;
@@ -87,8 +100,9 @@ export function tabletModel(texture: Texture, hardware: Hardware) {
   return {tablet, screenBounds};
 }
 
-export function pencilModel(hardware: Hardware) {
+export function pencilModel(texture: Texture) {
   const pencil = new Group();
+  const ceramic = new MeshStandardMaterial({color: "#eee7de", metalness: 0.08, roughness: 0.32});
   const tip = new Mesh(new CylinderGeometry(0.048, 0.009, 0.155, 20), ceramic);
   tip.position.y = 0.0775;
   pencil.add(tip);
@@ -102,7 +116,7 @@ export function pencilModel(hardware: Hardware) {
 
   // The official product image supplies the engraving and real finish on the flat barrel face.
   const engraving = new Mesh(new PlaneGeometry(0.093, 1.708), new MeshBasicMaterial({
-    map: hardware.pencil, alphaTest: 0.5, toneMapped: false, side: DoubleSide
+    map: texture, alphaTest: 0.5, toneMapped: false, side: DoubleSide
   }));
   engraving.position.set(0, 0.854, 0.048);
   pencil.add(engraving);

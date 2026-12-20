@@ -13,6 +13,7 @@ export async function SiteHeader({locale, contact, logosPage = false}: {
 }) {
   const t = await getTranslations({locale});
   const home = contactHref(`/${locale}`, contact);
+  const interfaceDesign = t("portfolio.interfaceDesign");
 
   return (
     <header className="portfolio-header">
@@ -20,9 +21,12 @@ export async function SiteHeader({locale, contact, logosPage = false}: {
       <div className="site-wrap header-inner">
         <Link href={home} className="wordmark" aria-label={localize(profile.name, locale)} dir="ltr">Narges<span>.</span></Link>
         <nav className="primary-nav" aria-label={t("common.mainNavigation")}>
-          <Link href={`${home}#case-studies`}>{t("portfolio.work")}</Link>
-          <Link href={contactHref(`/${locale}/logos`, contact)} aria-current={logosPage ? "page" : undefined}>
-            {t("navigation.logos")}
+          <Link href={`${home}#case-studies`} aria-label={interfaceDesign}>
+            <span className="nav-interface-full">{interfaceDesign}</span>
+            <span className="nav-interface-compact">{t("portfolio.interfaceDesignCompact")}</span>
+          </Link>
+          <Link href={`${home}#graphic-design`} aria-current={logosPage ? "location" : undefined}>
+            {t("portfolio.graphicDesign")}
           </Link>
           <Link href={`${home}#resume`}>{t("portfolio.about")}</Link>
           {contact && <Link href={`${home}#contact`}>{t("portfolio.contact")}</Link>}

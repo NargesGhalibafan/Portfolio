@@ -6,10 +6,11 @@ import {SiteFooter} from "@/components/layout/site-footer";
 import {SiteHeader} from "@/components/layout/site-header";
 import {PortfolioIntro} from "@/components/portfolio/portfolio-intro";
 import {PortfolioAbout} from "@/components/portfolio/portfolio-about";
+import {GraphicWork} from "@/components/portfolio/graphic-work";
 import type {DeviceStory} from "@/components/portfolio/device-story";
 import {PortfolioWorld} from "@/components/portfolio/portfolio-world";
 import {ProjectCover} from "@/components/portfolio/project-cover";
-import {caseStudies} from "@/data/case-studies";
+import {interfaceProjects} from "@/data/case-studies";
 import {pomeai} from "@/data/case-studies/pome-ai";
 import {isLocale, localeDirections} from "@/i18n/routing";
 import {contactHref} from "@/lib/contact";
@@ -54,12 +55,12 @@ export default async function HomePage({params, searchParams}: {
           }} />
           <section id="case-studies" className="work-section" data-world-chapter aria-labelledby="work-title">
             <div className="site-wrap">
-              <h2 className="display-title" id="work-title">{copy("workHeading")}</h2>
+              <h2 className="display-title" id="work-title">{copy("interfaceDesign")}</h2>
               <div className="work-grid">
-                {caseStudies.map((study) => (
+                {interfaceProjects.map(({study, chapter, cover}) => (
                   <article key={study.slug} className="work-item">
-                    <Link href={contactHref(`/${locale}/case-studies/${study.slug}`, contact)} className="work-link">
-                      <ProjectCover study={study} />
+                    <Link href={`${contactHref(`/${locale}/case-studies/${study.slug}`, contact)}#${chapter}`} className="work-link">
+                      <ProjectCover study={study} cover={cover} />
                       <div className="work-description">
                         <h3><bdi>{study.name}</bdi></h3>
                         <p className="work-summary">{t(study.title, locale)}</p>
@@ -73,6 +74,7 @@ export default async function HomePage({params, searchParams}: {
               </div>
             </div>
           </section>
+          <GraphicWork locale={locale} contact={contact} />
           <PortfolioAbout locale={locale} contact={contact} />
         </main>
         <SiteFooter locale={locale} contact={contact} landing />

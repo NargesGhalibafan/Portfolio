@@ -34,7 +34,7 @@
 }
 
 .logo-gallery-index a {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
 }
 
 .logo-gallery-index a:hover,
@@ -103,10 +103,17 @@
 
 .logo-stage,
 .logo-variant-stage {
-  display: grid;
-  place-items: center;
+  position: relative;
   overflow: hidden;
   border-radius: 0.6rem;
+}
+
+.logo-stage img,
+.logo-variant-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  object-fit: contain;
 }
 
 .logo-stage {
@@ -116,7 +123,6 @@
 .logo-stage img {
   width: 68%;
   height: 68%;
-  object-fit: contain;
 }
 
 .logo-variants {
@@ -138,13 +144,12 @@
 .logo-variant-stage img {
   width: 72%;
   height: 62%;
-  object-fit: contain;
 }
 
 .logo-variants p {
   margin-block-start: 0.45rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 

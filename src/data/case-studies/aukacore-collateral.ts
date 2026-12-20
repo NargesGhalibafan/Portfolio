@@ -1,23 +1,29 @@
 import type {CaseMedia} from "@/types";
 
+export const aukacoreBrochure: CaseMedia = {
+  anchor: "print-design",
+  alt: {en: "Aukacore Brochure 01", fa: "بروشور اول Aukacore", ar: "كتيب Aukacore 01"},
+  src: "/Aukacore/brochure/01-AukaCore.png",
+  width: 2000, height: 1414, kind: "print",
+  download: "/Aukacore/brochure/01-AukaCore.pdf"
+};
+
+export const aukacoreBanner: CaseMedia = {
+  anchor: "digital-graphics",
+  alt: {en: "Aukacore LinkedIn Banner", fa: "بنر لینکدین Aukacore", ar: "بانر لينكدإن Aukacore"},
+  src: "/Aukacore/PNG-LinkedIn/Aukacore%20Banner.png",
+  width: 1584, height: 396, kind: "print"
+};
+
 export const aukacoreCollateral: CaseMedia[] = [
-  {
-    alt: {en: "Aukacore Brochure 01", fa: "بروشور اول Aukacore", ar: "كتيب Aukacore 01"},
-    src: "/Aukacore/brochure/01-AukaCore.png",
-    width: 2000, height: 1414, kind: "print",
-    download: "/Aukacore/brochure/01-AukaCore.pdf"
-  },
+  aukacoreBrochure,
   {
     alt: {en: "Aukacore Brochure 02", fa: "بروشور دوم Aukacore", ar: "كتيب Aukacore 02"},
     src: "/Aukacore/brochure/02-AukaCore.png",
     width: 2000, height: 1414, kind: "print",
     download: "/Aukacore/brochure/02-AukaCore.pdf"
   },
-  {
-    alt: {en: "Aukacore LinkedIn Banner", fa: "بنر لینکدین Aukacore", ar: "بانر لينكدإن Aukacore"},
-    src: "/Aukacore/PNG-LinkedIn/Aukacore%20Banner.png",
-    width: 1584, height: 396, kind: "print"
-  },
+  aukacoreBanner,
   {
     alt: {en: "Aukacore LinkedIn Cover", fa: "تصویر سربرگ لینکدین Aukacore", ar: "غلاف لينكدإن Aukacore"},
     src: "/Aukacore/PNG-LinkedIn/Linkedin%20-%201128*191.png",

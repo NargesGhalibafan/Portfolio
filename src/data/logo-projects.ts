@@ -4,6 +4,7 @@ import type {CaseBrand, CaseMedia} from "@/types";
 
 type LogoProject = CaseBrand & {
   slug: string;
+  chapter: "identity" | "solution";
   surface: string;
   variants?: CaseMedia[];
 };
@@ -17,6 +18,7 @@ const pakaWordmark: CaseMedia = {
 export const logoProjects: LogoProject[] = [
   {
     slug: oozun.slug,
+    chapter: "identity",
     name: oozun.name,
     industry: {en: "Field advertising", fa: "تبلیغات میدانی", ar: "الإعلان الميداني"},
     description: {
@@ -38,6 +40,7 @@ export const logoProjects: LogoProject[] = [
   {
     ...brands.pomeai,
     slug: "pome-ai",
+    chapter: "identity",
     surface: "#f7e9e7",
     variants: [
       {
@@ -50,13 +53,31 @@ export const logoProjects: LogoProject[] = [
       }
     ]
   },
-  {...brands.aukacore, slug: "aukacore", surface: "#efebfa"},
-  {...brands.odinmatrix, slug: "odinmatrix", surface: "#e8f0e2"},
+  {
+    ...brands.aukacore,
+    slug: "aukacore",
+    chapter: "identity",
+    surface: "#efebfa",
+    variants: [
+      {
+        ...brands.aukacore.mark,
+        alt: {en: "Purple symbol", fa: "نشان بنفش", ar: "الرمز البنفسجي"}
+      },
+      {
+        src: "/Logo/aukacore-symbol-white.svg", width: 320, height: 347, kind: "brand", background: "dark",
+        alt: {en: "White symbol", fa: "نشان سفید", ar: "الرمز الأبيض"}
+      }
+    ]
+  },
+  {...brands.odinmatrix, slug: "odinmatrix", chapter: "identity", surface: "#e8f0e2"},
   {
     ...brands.paka,
     slug: "paka-recruiting",
+    chapter: "solution",
     mark: pakaWordmark,
     surface: "#241a16",
     variants: [brands.paka.mark]
   }
 ];
+
+export const featuredLogoProjects = logoProjects.filter(({slug}) => ["oozun", "pome-ai", "paka-recruiting"].includes(slug));

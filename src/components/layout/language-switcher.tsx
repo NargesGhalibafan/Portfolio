@@ -23,7 +23,7 @@ export function LanguageSwitcher({locale, contact}: {locale: Locale; contact: Co
           aria-label={names[item]}
           aria-current={item === locale ? "page" : undefined}
         >
-          {item.toUpperCase()}
+          <span>{item.toUpperCase()}</span>
         </Link>
       ))}
     </nav>

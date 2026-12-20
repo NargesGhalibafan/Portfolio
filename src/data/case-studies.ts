@@ -1,7 +1,15 @@
 import {aukacore} from "./case-studies/aukacore";
 import {odinmatrix} from "./case-studies/odinmatrix";
-import {oozun} from "./case-studies/oozun";
+import {oozun, oozunCampaignScreen} from "./case-studies/oozun";
 import {pomeai} from "./case-studies/pome-ai";
 import {pakaRecruiting} from "./case-studies/paka-recruiting";
+import type {CaseChapter, CaseMedia, CaseStudy} from "@/types";
 
-export const caseStudies = [oozun, pomeai, aukacore, odinmatrix, pakaRecruiting];
+export const interfaceProjects: {study: CaseStudy; chapter: CaseChapter["id"]; cover?: CaseMedia}[] = [
+  {study: oozun, chapter: "business", cover: oozunCampaignScreen},
+  {study: pomeai, chapter: "solution"},
+  {study: aukacore, chapter: "solution"},
+  {study: odinmatrix, chapter: "solution"}
+];
+
+export const caseStudies = [...interfaceProjects.map(({study}) => study), pakaRecruiting];

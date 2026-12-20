@@ -70,7 +70,7 @@ export default async function LogosPage({params, searchParams}: {
                     <li key={color} dir="ltr"><span style={{backgroundColor: color}} />{color}</li>
                   ))}
                 </ul>
-                <Link className="logo-entry-project" href={contactHref(`/${locale}/case-studies/${project.slug}`, contact)}>
+                <Link className="logo-entry-project" href={`${contactHref(`/${locale}/case-studies/${project.slug}`, contact)}#${project.chapter}`}>
                   {copy("common.viewProject")}<ArrowUpRight size={17} aria-hidden="true" className="arrow-diagonal" />
                 </Link>
               </div>

@@ -2,6 +2,11 @@ import type {CaseMedia, CaseStudy, LocalizedText} from "@/types";
 
 const assets = "/images/case-studies/oozun";
 
+export const oozunCampaignScreen: CaseMedia = {
+  src: `${assets}/campaign-desktop.png`, width: 2880, height: 2276, kind: "screen",
+  alt: {en: "Selecting campaign cities and coverage on desktop", fa: "انتخاب شهرها و شعاع اجرای کمپین در نسخهٔ وب", ar: "اختيار مدن الحملة ونطاق تغطيتها على سطح المكتب"}
+};
+
 export const oozunIdentity = {
   body: {
     en: "I designed the OOZUN symbol and wordmark in black and white. The standalone symbol fits compact spaces such as mobile navigation, while the wordmark is available for places where the full name needs to be visible.",
@@ -88,10 +93,7 @@ export const oozun: CaseStudy = {
         ar: "يمرّ إنشاء الحملة بخمس خطوات. في خطوة تحديد النطاق، تختار الشركة مدنًا متعددة وتعاينها على الخريطة وتحدّد نطاق التوزيع قبل الانتقال إلى الميزانية والجدول الزمني. تظهر الخريطة إلى جانب قائمة المدن على سطح المكتب، وتترتّب الخيارات في عمود واحد على الهاتف."
       },
       media: [
-        {
-          src: `${assets}/campaign-desktop.png`, width: 2880, height: 2276, kind: "screen",
-          alt: {en: "Selecting campaign cities and coverage on desktop", fa: "انتخاب شهرها و شعاع اجرای کمپین در نسخهٔ وب", ar: "اختيار مدن الحملة ونطاق تغطيتها على سطح المكتب"}
-        },
+        oozunCampaignScreen,
         {
           src: `${assets}/campaign-mobile.png`, width: 824, height: 2318, kind: "mobile",
           alt: {en: "The same campaign setup step on mobile", fa: "همان مرحلهٔ ساخت کمپین روی گوشی", ar: "خطوة إعداد الحملة نفسها على الهاتف"}

@@ -70,7 +70,7 @@ function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number,
 }
 
 function font(ctx: CanvasRenderingContext2D, size: number, weight: number) {
-  ctx.font = `${weight} ${size}px Vazirmatn, Arial, sans-serif`;
+  ctx.font = `${weight} ${size}px ${ctx.canvas.style.fontFamily}`;
 }
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
@@ -128,7 +128,7 @@ function drawChat(ctx: CanvasRenderingContext2D, story: DeviceStory, progress: n
   rounded(ctx, width / 2 - 54, -9, 108, 36, 12, "#0b0b10");
 }
 
-function drawTablet(ctx: CanvasRenderingContext2D, story: DeviceStory, progress: number, designAlpha: number, design: HTMLImageElement) {
+function drawTablet(ctx: CanvasRenderingContext2D, story: DeviceStory, progress: number, designAlpha: number, design?: HTMLImageElement) {
   const [width, height] = tabletSize;
   ctx.direction = story.direction;
   ctx.textAlign = story.direction === "rtl" ? "right" : "left";
@@ -179,7 +179,7 @@ function drawTablet(ctx: CanvasRenderingContext2D, story: DeviceStory, progress:
     ctx.stroke();
   }
 
-  if (designAlpha > 0 && design.complete && design.naturalWidth) {
+  if (designAlpha > 0 && design) {
     const drawWidth = 978;
     const drawHeight = drawWidth * design.naturalHeight / design.naturalWidth;
     const drawX = (width - drawWidth) / 2;
@@ -199,32 +199,43 @@ function drawTablet(ctx: CanvasRenderingContext2D, story: DeviceStory, progress:
 export function deviceScreens(story: DeviceStory, onImageReady: () => void) {
   const laptop = screenCanvas(...chatSize);
   const tablet = screenCanvas(...tabletSize);
+  const fontFamily = getComputedStyle(document.body).fontFamily;
+  laptop.context.canvas.style.fontFamily = fontFamily;
+  tablet.context.canvas.style.fontFamily = fontFamily;
   const design = new Image();
-  design.addEventListener("load", onImageReady);
   let requestedImage = false;
+  let imageReady = false;
+  let disposed = false;
   let previousChat = -1;
   let previousInk = -1;
   let previousDesign = -1;
   let previousImageReady = false;
 
-  function redraw(progress: number, ink: number, designAlpha: number) {
-    if (progress > 0.53 && !requestedImage) {
-      requestedImage = true;
-      design.src = story.screenshot.src;
-    }
+  function prepareDesign() {
+    if (requestedImage) return;
+    requestedImage = true;
+    design.src = story.screenshot.src;
+    void design.decode().then(() => {
+      if (disposed) return;
+      imageReady = true;
+      onImageReady();
+    }, () => {});
+  }
 
+  function redrawLaptop(progress: number) {
     const chatFrame = Math.round(Math.min(progress, 0.44) * 140);
     if (chatFrame !== previousChat) {
       drawChat(laptop.context, story, chatFrame / 140);
       laptop.texture.needsUpdate = true;
       previousChat = chatFrame;
     }
+  }
 
+  function redrawTablet(ink: number, designAlpha: number) {
     const inkFrame = Math.round(ink * 130);
     const designFrame = Math.round(designAlpha * 42);
-    const imageReady = design.complete && design.naturalWidth > 0;
     if (inkFrame !== previousInk || designFrame !== previousDesign || imageReady !== previousImageReady) {
-      drawTablet(tablet.context, story, inkFrame / 130, designFrame / 42, design);
+      drawTablet(tablet.context, story, inkFrame / 130, designFrame / 42, imageReady ? design : undefined);
       tablet.texture.needsUpdate = true;
       previousInk = inkFrame;
       previousDesign = designFrame;
@@ -238,10 +249,11 @@ export function deviceScreens(story: DeviceStory, onImageReady: () => void) {
   }
 
   function dispose() {
-    design.removeEventListener("load", onImageReady);
+    disposed = true;
+    design.removeAttribute("src");
     laptop.texture.dispose();
     tablet.texture.dispose();
   }
 
-  return {laptop: laptop.texture, tablet: tablet.texture, redraw, refreshFonts, dispose};
+  return {laptop: laptop.texture, tablet: tablet.texture, prepareDesign, redrawLaptop, redrawTablet, refreshFonts, dispose};
 }

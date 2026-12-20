@@ -7,7 +7,7 @@ import type {Metadata} from "next";
 import {SiteFooter} from "@/components/layout/site-footer";
 import {SiteHeader} from "@/components/layout/site-header";
 import {ProjectCover} from "@/components/portfolio/project-cover";
-import {caseStudies} from "@/data/case-studies";
+import {caseStudies, interfaceProjects} from "@/data/case-studies";
 import {isLocale, locales} from "@/i18n/routing";
 import {contactHref} from "@/lib/contact";
 import {parseContactMode} from "@/lib/server-contact";
@@ -54,6 +54,7 @@ export default async function CaseStudyPage({params, searchParams}: {
   const contact = parseContactMode((await searchParams).contact);
   const home = contactHref(`/${locale}`, contact);
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const workSection = interfaceProjects.some(({study: project}) => project.slug === slug) ? "case-studies" : "graphic-design";
   const copy = await getTranslations({locale, namespace: "portfolio"});
   const common = await getTranslations({locale, namespace: "common"});
   const chapterTitle = (id: typeof study.chapters[number]["id"]) => copy(id === "identity" ? "identityChapter" : id);
@@ -64,7 +65,7 @@ export default async function CaseStudyPage({params, searchParams}: {
       <main id="main-content" className="case-page" tabIndex={-1}>
         <div className="case-opening">
           <div className="site-wrap">
-            <Link className="case-back" href={`${home}#case-studies`}>
+            <Link className="case-back" href={`${home}#${workSection}`}>
               <ArrowLeft size={17} aria-hidden="true" className="arrow-inline" />{copy("allProjects")}
             </Link>
             <div className="case-head">
@@ -136,7 +137,7 @@ export default async function CaseStudyPage({params, searchParams}: {
                 {media && (
                   <div className="case-media-grid">
                     {media.map((item) => (
-                      <figure key={item.src} className="case-media" data-kind={item.kind} data-background={item.background}>
+                      <figure key={item.src} id={item.anchor} className="case-media" data-kind={item.kind} data-background={item.background}>
                         <a href={item.original ?? item.src} target="_blank" rel="noopener noreferrer"
                           className="case-media-image" aria-label={`${copy("openImage")} · ${t(item.alt, locale)}`}>
                           <Image

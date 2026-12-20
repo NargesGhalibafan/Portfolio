@@ -45,7 +45,9 @@ body:has(.landing-world) .portfolio-header {
 }
 
 .world-light-work {
-  background: radial-gradient(ellipse at 76% 32%, #3c3069, #241d39 48%, #14111b 85%);
+  background: radial-gradient(ellipse at 76% 32%,
+    color-mix(in srgb, #3c3069 64%, var(--night)),
+    color-mix(in srgb, #241d39 75%, var(--night)) 48%, #14111b 85%);
   opacity: var(--work-light);
 }
 
@@ -64,7 +66,8 @@ body:has(.landing-world) .portfolio-header {
 }
 
 .world-devices {
-  opacity: calc(1 - var(--work-light) * 0.48 + var(--about-light) * 0.11 + var(--contact-light) * 0.15);
+  --tablet-background-fade: max(0, var(--work-light) - 0.5);
+  opacity: calc(1 - var(--work-light) * 0.48 - var(--tablet-background-fade) * 0.12 + var(--about-light) * 0.11 + var(--contact-light) * 0.15);
 }
 
 .world-devices canvas {
@@ -73,7 +76,8 @@ body:has(.landing-world) .portfolio-header {
   height: 100%;
 }
 
-.world-devices[data-rendered] .world-device-fallback {
+.world-devices[data-rendered] .fallback-laptop,
+.world-devices[data-tablet-rendered] .fallback-tablet {
   display: none;
 }
 
@@ -100,6 +104,7 @@ body:has(.landing-world) .portfolio-header {
 }
 
 .fallback-inbox {
+  --laptop-opening: clamp(0, calc(var(--story-progress) * 4), 1);
   position: relative;
   width: 86%;
   min-height: 78%;
@@ -113,6 +118,8 @@ body:has(.landing-world) .portfolio-header {
   box-shadow: 0 0 0 1px #605668, 0 1rem 2.6rem #0d0a11aa;
   font-size: clamp(0.59rem, 1.12vw, 0.98rem);
   line-height: 1.38;
+  transform: perspective(35rem) rotateX(calc((1 - var(--laptop-opening)) * -38deg));
+  transform-origin: bottom center;
 }
 
 .fallback-inbox > p {
@@ -211,25 +218,25 @@ body:has(.landing-world) .portfolio-header {
 
 .journey-title {
   font-family: var(--display);
-  font-size: clamp(4.5rem, 8.5vw, 10rem);
+  font-size: clamp(3.35rem, calc(1.7rem + 6.4vw), 10rem);
   font-weight: 520;
   letter-spacing: -0.064em;
-  line-height: 0.88;
+  line-height: 0.98;
 }
 
 .journey-title em {
   display: block;
   margin-block-start: 0.06em;
   color: var(--world-accent);
-  font-family: var(--serif);
   font-size: 0.84em;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 650;
   letter-spacing: -0.048em;
 }
 
 [dir="rtl"] .journey-title {
   font-family: var(--font-rtl);
-  font-size: clamp(3.2rem, 7vw, 7.2rem);
+  font-size: clamp(2.8rem, calc(1.3rem + 5.4vw), 7.2rem);
   font-weight: 710;
   line-height: 1.14;
 }
@@ -316,7 +323,6 @@ body:has(.landing-world) .portfolio-header {
 
 .work-section {
   padding-block: clamp(3.3rem, 7.2vw, 7rem);
-  background: linear-gradient(180deg, rgb(15 9 20 / 25%), transparent 14% 92%, rgb(10 15 18 / 15%));
 }
 
 .work-section h2 {
@@ -325,26 +331,28 @@ body:has(.landing-world) .portfolio-header {
 
 .work-grid {
   display: grid;
-}
-
-.work-item {
-  border-block-start: 1px solid var(--world-line);
-  padding-block: clamp(1.7rem, 4.9vw, 5rem);
-}
-
-.work-item:last-child {
-  border-block-end: 1px solid var(--world-line);
+  gap: clamp(2rem, 5vw, 5rem);
 }
 
 .work-link {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(13rem, 3fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.7rem, 5vw, 5.3rem);
+  gap: clamp(1rem, 2.8vw, 2.75rem);
+  padding: clamp(0.65rem, 1.3vw, 1.25rem);
+  border: 1px solid var(--world-line);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--night) 73%, transparent);
+  color: var(--world-text);
+  transition: border-color 180ms ease;
 }
 
 .work-item:nth-child(even) .work-link {
-  grid-template-columns: minmax(13rem, 3fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+
+.work-link .project-cover {
+  box-shadow: none;
 }
 
 .work-item:nth-child(even) .project-cover {
@@ -358,20 +366,21 @@ body:has(.landing-world) .portfolio-header {
 }
 
 .work-description {
-  text-shadow: 0 2px 15px rgb(9 5 15 / 75%);
+  min-inline-size: 0;
+  padding: clamp(0.4rem, 1.45vw, 1.35rem);
 }
 
 .work-description h3 {
-  margin-block-end: 0.55rem;
+  margin-block-end: 0.6rem;
   font-size: clamp(2.1rem, 4.45vw, 5rem);
-  font-weight: 530;
-  letter-spacing: -0.057em;
-  line-height: 0.98;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
   overflow-wrap: anywhere;
 }
 
 [dir="rtl"] .work-description h3 {
-  font-weight: 690;
+  font-weight: 680;
   letter-spacing: 0;
   line-height: 1.12;
 }
@@ -380,23 +389,158 @@ body:has(.landing-world) .portfolio-header {
   max-width: 24rem;
   color: var(--world-muted);
   font-size: clamp(1rem, 1.35vw, 1.25rem);
-  line-height: 1.48;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .work-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.52rem;
-  margin-block-start: clamp(1.15rem, 2.8vw, 2.1rem);
-  padding-block-end: 0.38rem;
-  border-block-end: 1px solid currentColor;
+  gap: 0.5rem;
+  min-block-size: 2.5rem;
+  margin-block-start: clamp(0.65rem, 1.4vw, 1.15rem);
   color: var(--world-text);
-  font-size: 0.82rem;
-  font-weight: 660;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.work-cta svg {
+  color: var(--world-accent);
 }
 
 .work-link:is(:hover, :focus-visible) .work-cta {
-  color: var(--world-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.work-link:is(:hover, :focus-visible) {
+  border-color: var(--world-accent);
+}
+
+.graphic-work {
+  padding-block: clamp(3.3rem, 7.2vw, 7rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.graphic-work > .site-wrap > h2 {
+  margin-block-end: clamp(2rem, 5vw, 4.5rem);
+}
+
+.graphic-group {
+  border-block-start: 1px solid var(--line);
+}
+
+.graphic-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
+  padding-block: 1.1rem 1.4rem;
+}
+
+.graphic-group-heading h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.graphic-gallery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.graphic-logos,
+.graphic-collateral {
+  display: grid;
+  gap: clamp(0.9rem, 2vw, 2rem);
+}
+
+.graphic-logos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.graphic-collateral {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: clamp(2.3rem, 5.5vw, 5rem);
+}
+
+.graphic-card {
+  display: block;
+}
+
+.graphic-art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  padding: clamp(0.75rem, 2.7vw, 2.6rem);
+}
+
+.graphic-art img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  transition: scale 220ms ease;
+}
+
+.graphic-logo-art img {
+  width: 65%;
+  height: 70%;
+}
+
+.graphic-printDesign-art {
+  background: #e9e1df;
+}
+
+.graphic-digitalGraphics-art {
+  background: #e5daf0;
+}
+
+.graphic-card:is(:hover, :focus-visible) img {
+  scale: 1.035;
+}
+
+.graphic-card-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block-start: 0.65rem;
+  font-weight: 700;
+}
+
+.graphic-card-caption svg {
+  flex: none;
+}
+
+.graphic-card-description {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 620px) {
+  .graphic-collateral {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .graphic-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-cover {
@@ -602,18 +746,9 @@ body:has(.landing-world) .portfolio-header {
     max-width: 100%;
   }
 
-  .journey-title {
-    font-size: clamp(3.35rem, 13vw, 6.08rem);
-  }
-
-  [dir="rtl"] .journey-title {
-    font-size: clamp(2.8rem, 10.4vw, 5.1rem);
-  }
-
   .journey-description {
     max-width: 20rem;
     margin-block-start: 0.9rem;
-    font-size: 0.95rem;
   }
 
   .journey-cta {
@@ -633,7 +768,7 @@ body:has(.landing-world) .portfolio-header {
   .work-link,
   .work-item:nth-child(even) .work-link {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.2rem;
+    gap: 0.8rem;
   }
 
   .work-item:nth-child(even) :is(.project-cover, .work-description) {
@@ -644,8 +779,8 @@ body:has(.landing-world) .portfolio-header {
     font-size: clamp(2.25rem, 8vw, 3.65rem);
   }
 
-  .work-cta {
-    margin-block-start: 0.86rem;
+  .work-description {
+    padding: 0.65rem 0.7rem 0.85rem;
   }
 
   .landing-world .portfolio-footer#contact {
@@ -679,6 +814,10 @@ body:has(.landing-world) .portfolio-header {
   .fallback-laptop {
     opacity: 1;
     transform: rotate(-4deg) rotateY(-12deg);
+  }
+
+  .fallback-inbox {
+    transform: none;
   }
 
   .landing-world .fallback-inbox li {
