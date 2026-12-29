@@ -1,9 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 932" role="img" aria-label="Aukacore mobile dashboard placeholder">
-  <rect width="430" height="932" fill="#f7f3ef"/>
-  <rect x="28" y="70" width="374" height="190" rx="32" fill="#151218"/>
-  <rect x="52" y="106" width="180" height="22" rx="11" fill="#fff" opacity=".75"/>
-  <rect x="52" y="158" width="230" height="54" rx="18" fill="#7c5cff"/>
-  <rect x="28" y="300" width="176" height="160" rx="28" fill="#fff"/>
-  <rect x="226" y="300" width="176" height="160" rx="28" fill="#c6b6ff"/>
-  <rect x="28" y="500" width="374" height="300" rx="30" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 845" width="390" height="845" font-family="Arial, sans-serif" font-size="14" fill="#121929" role="img" aria-label="Aukacore wallet dashboard mobile mockup">
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dy="8" stdDeviation="10" flood-color="#283253" flood-opacity=".09"/>
+    </filter>
+    <g id="field">
+      <rect width="156" height="42" rx="18" fill="#f6f7fb" stroke="#e5e7ee"/>
+      <path d="M132 18l5 5 5-5" stroke="#41475b" fill="none" stroke-width="2"/>
+    </g>
+    <g id="balances">
+      <rect width="166" height="126" rx="19" fill="white" stroke="#ececf4"/>
+      <path d="M119 0h28q19 0 19 19v27q-47 0-47-46" fill="#f3f2fe"/>
+      <text x="15" y="100" fill="#545e77" font-size="13">Available balance</text>
+    </g>
+  </defs>
+  <rect width="390" height="845" fill="#f6f7fa"/>
+  <path d="M0 68H390" stroke="#e2e4ed"/>
+  <g stroke="#5d54ff" stroke-width="3" fill="none">
+    <path d="M21 27l12-7 12 7v14l-12 7-12-7zM25 40l8-13 8 13-8-4z"/>
+  </g>
+  <text x="52" y="39" font-size="15" font-weight="bold" fill="#6056ff">AUKACORE</text>
+  <circle cx="308" cy="34" r="17" fill="#e7e6fb"/>
+  <text x="300" y="39" fill="#655eff" font-weight="bold">JR</text>
+  <path d="M348 27h20m-20 7h20m-20 7h20" stroke="#202637" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="22" y="113" font-size="25" font-weight="bold">Wallet</text>
+  <rect x="239" y="85" width="130" height="36" rx="18" fill="white" stroke="#e2e4ed"/>
+  <text x="254" y="108" font-size="13" font-weight="bold">↘  FIAT DEPOSIT</text>
+  <g filter="url(#shadow)">
+    <use href="#balances" x="21" y="141"/>
+    <use href="#balances" x="203" y="141"/>
+    <rect x="18" y="286" width="354" height="340" rx="22" fill="white"/>
+    <rect x="18" y="646" width="354" height="284" rx="22" fill="white"/>
+  </g>
+  <g font-size="12" font-weight="bold" letter-spacing="2" fill="#58617d">
+    <text x="36" y="171">USD WALLET</text>
+    <text x="218" y="171">EUR WALLET</text>
+    <text x="34" y="321">WITHDRAWALS</text>
+    <text x="34" y="682">DIRECT PAYOUT</text>
+  </g>
+  <g font-size="31" font-weight="bold">
+    <text x="36" y="215">$0.00</text>
+    <text x="218" y="215">€0.00</text>
+  </g>
+  <text x="34" y="355">Amount</text>
+  <rect x="34" y="366" width="322" height="42" rx="18" fill="white" stroke="#e0e2ec"/>
+  <circle cx="56" cy="387" r="14" fill="#f3f4f9"/>
+  <text x="52" y="392">$</text>
+  <text x="79" y="392" fill="#59647b">0.00</text>
+  <g id="pair">
+    <use href="#field" x="34" y="448"/>
+    <use href="#field" x="200" y="448"/>
+  </g>
+  <text x="34" y="438">Wallet type</text>
+  <text x="200" y="438">Target currency</text>
+  <text x="49" y="474">USD</text>
+  <text x="215" y="474">USD</text>
+  <rect x="34" y="505" width="322" height="42" rx="13" fill="#f6f7fb"/>
+  <text x="49" y="531">USD → USD</text>
+  <text x="315" y="531">1.00</text>
+  <rect x="34" y="562" width="322" height="44" rx="22" fill="#9c96fa"/>
+  <text x="195" y="589" text-anchor="middle" fill="white" font-weight="bold">↗  Request withdrawal</text>
+  <rect x="34" y="697" width="83" height="27" rx="13" fill="#e6e5fc"/>
+  <text x="46" y="715" fill="#5d54ff" font-weight="bold">CRYPTO</text>
+  <use href="#pair" y="315"/>
+  <text x="34" y="753">Token</text>
+  <text x="200" y="753">Network</text>
+  <text x="49" y="789">USDT</text>
+  <text x="215" y="789">Ethereum</text>
 </svg>

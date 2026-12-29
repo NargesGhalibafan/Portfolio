@@ -2,6 +2,14 @@ import type {CaseMedia, CaseStudy} from "@/types";
 import {brands} from "./brands";
 import {aukacoreCollateral} from "./aukacore-collateral";
 
+const mobile: CaseMedia = {
+  src: "/images/case-studies/aukacore/mobile-dashboard.svg",
+  alt: {en: "Aukacore mobile wallet mockup", fa: "ماکاپ موبایل داشبورد کیف پول آکاکور", ar: "نموذج لوحة محفظة أوكاكور على الهاتف"},
+  width: 390,
+  height: 845,
+  kind: "mobile"
+};
+
 const website: CaseMedia = {
   src: "/images/portfolio/aukacore-website.webp",
   original: "/Aukacore/Site/Aukacore%20Site.png",
@@ -66,7 +74,7 @@ export const aukacore: CaseStudy = {
   ],
   tint: "#d9d3ff",
   cover: dashboard,
-  art: {backdrop: "/images/portfolio/stages/aukacore.webp"},
+  art: {backdrop: "/images/portfolio/stages/aukacore.webp", companion: mobile},
   chapters: [
     {
       id: "challenge",

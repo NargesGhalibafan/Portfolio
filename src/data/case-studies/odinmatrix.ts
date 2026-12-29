@@ -62,7 +62,7 @@ export const odinmatrix: CaseStudy = {
   ],
   tint: "#d6e5f4",
   cover: website,
-  art: {backdrop: "/images/portfolio/stages/odinmatrix.webp"},
+  art: {backdrop: "/images/portfolio/stages/odinmatrix.webp", companion: mobile},
   chapters: [
     {
       id: "challenge",

@@ -851,12 +851,6 @@ body {
   }
 }
 
-.project-cover[data-study="hida"] img {
-  aspect-ratio: 1.88;
-  object-fit: cover;
-  object-position: top;
-}
-
 .screen-comparison {
   margin-block-start: 1.5rem;
 }

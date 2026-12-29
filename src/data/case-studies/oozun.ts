@@ -7,6 +7,11 @@ export const oozunCampaignScreen: CaseMedia = {
   alt: {en: "Selecting campaign cities and coverage on desktop", fa: "انتخاب شهرها و شعاع اجرای کمپین در نسخهٔ وب", ar: "اختيار مدن الحملة ونطاق تغطيتها على سطح المكتب"}
 };
 
+const campaignMobile: CaseMedia = {
+  src: `${assets}/campaign-mobile.png`, width: 824, height: 2318, kind: "mobile",
+  alt: {en: "The same campaign setup step on mobile", fa: "همان مرحلهٔ ساخت کمپین روی گوشی", ar: "خطوة إعداد الحملة نفسها على الهاتف"}
+};
+
 export const oozunIdentity = {
   body: {
     en: "I designed the OOZUN symbol and wordmark in black and white. The standalone symbol fits compact spaces such as mobile navigation, while the wordmark is available for places where the full name needs to be visible.",
@@ -65,6 +70,7 @@ export const oozun: CaseStudy = {
   ],
   skills: ["Product Design", "Information Architecture", "User Flow Design", "Dashboard Design", "Responsive Design", "Component-Based Design", "Logo Design"],
   tint: "#10172a",
+  art: {backdrop: "/images/portfolio/stages/aukacore.webp", companion: campaignMobile},
   cover: {
     src: `${assets}/cover.png`,
     width: 5568,
@@ -94,10 +100,7 @@ export const oozun: CaseStudy = {
       },
       media: [
         oozunCampaignScreen,
-        {
-          src: `${assets}/campaign-mobile.png`, width: 824, height: 2318, kind: "mobile",
-          alt: {en: "The same campaign setup step on mobile", fa: "همان مرحلهٔ ساخت کمپین روی گوشی", ar: "خطوة إعداد الحملة نفسها على الهاتف"}
-        }
+        campaignMobile
       ]
     },
     {

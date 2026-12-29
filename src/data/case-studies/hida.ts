@@ -11,6 +11,11 @@ const home = screen("home", 4518, text(
   "مشروع واحد يظهر على الحاسوب والجهاز اللوحي والهاتف."
 ));
 
+const mobile: CaseMedia = {
+  src: "/images/hida/mobile.webp", width: 393, height: 5232, kind: "mobile",
+  alt: text("On mobile, both actions sit above the preview.", "در موبایل، دکمه‌های سفارش و نمونه‌کارها بالای تصویر قرار دارند.", "على الهاتف يظهر الزران فوق المعاينة.")
+};
+
 export const hida: CaseStudy = {
   slug: "hida",
   name: "Hida Tech",
@@ -31,6 +36,7 @@ export const hida: CaseStudy = {
   skills: ["Figma", "Information Architecture", "Responsive Design"],
   tint: "#151310",
   cover: home,
+  art: {backdrop: "/images/portfolio/stages/odinmatrix.webp", companion: mobile},
   chapters: [
     {
       id: "identity",
@@ -54,8 +60,7 @@ export const hida: CaseStudy = {
       comparison: {
         before: screen("home-before", 4228, text("Three overlapping previews on the original homepage.", "سه پیش‌نمایش روی هم در صفحهٔ اصلی قبلی.", "ثلاث معاينات متداخلة في الصفحة الرئيسية السابقة.")),
         after: home,
-        mobile: {src: "/images/hida/mobile.webp", width: 393, height: 5232, kind: "mobile",
-          alt: text("On mobile, both actions sit above the preview.", "در موبایل، دکمه‌های سفارش و نمونه‌کارها بالای تصویر قرار دارند.", "على الهاتف يظهر الزران فوق المعاينة.")}
+        mobile
       }
     },
     {
