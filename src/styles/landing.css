@@ -486,12 +486,14 @@ body:has(.landing-world) .portfolio-header {
 .graphic-covers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.65vw, 24px);
+  width: min(100%, clamp(28rem, 70%, 54rem));
+  margin-inline: auto;
+  gap: clamp(8px, 1.25vw, 18px);
 }
 
 .instagram-post {
   min-width: 0;
-  padding-bottom: clamp(10px, 1.6vw, 22px);
+  padding-bottom: clamp(8px, 1.2vw, 16px);
 }
 
 .post-stack,
@@ -500,7 +502,7 @@ body:has(.landing-world) .portfolio-header {
 }
 
 .post-stack {
-  --offset: clamp(5px, 0.8vw, 11px);
+  --offset: clamp(4px, 0.6vw, 8px);
   --radius: clamp(5px, 0.8vw, 12px);
 }
 
