@@ -6,6 +6,7 @@ import {getTranslations, setRequestLocale} from "next-intl/server";
 import type {Metadata} from "next";
 import {SiteFooter} from "@/components/layout/site-footer";
 import {SiteHeader} from "@/components/layout/site-header";
+import {ScreenComparison} from "@/components/portfolio/screen-comparison";
 import {ProjectCover} from "@/components/portfolio/project-cover";
 import {caseStudies, interfaceProjects} from "@/data/case-studies";
 import {isLocale, locales} from "@/i18n/routing";
@@ -81,8 +82,8 @@ export default async function CaseStudyPage({params, searchParams}: {
             <nav aria-label={copy("onThisPage")}>
               <p className="eyebrow">{copy("onThisPage")}</p>
               <a href="#context">{copy("context")}<ArrowDown size={13} aria-hidden="true" /></a>
-              {study.chapters.map(({id}) => (
-                <a key={id} href={`#${id}`}>{chapterTitle(id)}<ArrowDown size={13} aria-hidden="true" /></a>
+              {study.chapters.map(({id, heading}) => (
+                <a key={id} href={`#${id}`}>{heading ? t(heading, locale) : chapterTitle(id)}<ArrowDown size={13} aria-hidden="true" /></a>
               ))}
             </nav>
           </aside>
@@ -98,10 +99,11 @@ export default async function CaseStudyPage({params, searchParams}: {
               </dl>
             </section>
 
-            {study.chapters.map(({id, body, details, media, brand, deliverables}) => (
+            {study.chapters.map(({id, heading, comparison, body, details, media, brand, deliverables}) => (
               <section id={id} key={id} className="case-chapter" aria-labelledby={`${id}-heading`}>
-                <h2 id={`${id}-heading`}>{chapterTitle(id)}</h2>
+                <h2 id={`${id}-heading`}>{heading ? t(heading, locale) : chapterTitle(id)}</h2>
                 {body && <p className="case-body">{t(body, locale)}</p>}
+                {comparison && <ScreenComparison screens={comparison} locale={locale} openLabel={copy("openImage")} />}
                 {details && (
                   <div className="case-details">
                     {details.map((detail) => {

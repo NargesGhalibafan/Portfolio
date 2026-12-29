@@ -850,3 +850,49 @@ body {
     width: min(100%, 14.5rem);
   }
 }
+
+.project-cover[data-study="hida"] img {
+  aspect-ratio: 1.88;
+  object-fit: cover;
+  object-position: top;
+}
+
+.screen-comparison {
+  margin-block-start: 1.5rem;
+}
+
+.comparison-controls {
+  display: flex;
+  gap: 0.4rem;
+  margin-block-end: 0.85rem;
+}
+
+.comparison-controls button {
+  min-height: 44px;
+  padding-inline: clamp(0.65rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.comparison-controls button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.screen-comparison[data-kind="screen"] .case-media-image img {
+  aspect-ratio: 1.65;
+  max-height: none;
+}
+
+.screen-comparison[data-kind="mobile"] .case-media-image {
+  max-width: 19rem;
+  margin-inline: auto;
+}
+
+.screen-comparison[data-kind="mobile"] .case-media-image img {
+  aspect-ratio: 393 / 760;
+  max-height: none;
+}

@@ -50,6 +50,8 @@ export interface CaseStudy {
 }
 
 export interface CaseChapter {
+  heading?: LocalizedText;
+  comparison?: {before: CaseMedia; after: CaseMedia; mobile?: CaseMedia};
   id: "challenge" | "approach" | "solution" | "business" | "promoters" | "operations" | "identity" | "outcome";
   body?: LocalizedText;
   details?: CaseDetail[];

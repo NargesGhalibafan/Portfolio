@@ -59,7 +59,7 @@ export default async function HomePage({params, searchParams}: {
               <div className="work-grid">
                 {interfaceProjects.map(({study, chapter, cover}) => (
                   <article key={study.slug} className="work-item">
-                    <Link href={`${contactHref(`/${locale}/case-studies/${study.slug}`, contact)}#${chapter}`} className="work-link">
+                    <Link href={`${contactHref(`/${locale}/case-studies/${study.slug}`, contact)}${chapter ? "#" + chapter : ""}`} className="work-link">
                       <ProjectCover study={study} cover={cover} />
                       <div className="work-description">
                         <h3><bdi>{study.name}</bdi></h3>
