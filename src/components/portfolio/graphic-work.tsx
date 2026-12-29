@@ -8,6 +8,7 @@ import {featuredLogoProjects} from "@/data/logo-projects";
 import type {Locale} from "@/i18n/routing";
 import {contactHref, type ContactMode} from "@/lib/contact";
 import {t} from "@/lib/localize";
+import {InstagramPost} from "./instagram-post";
 
 const graphicGroups = [
   {label: "printDesign", description: "brochureAndBusinessCards", image: aukacoreBrochure},
@@ -41,6 +42,18 @@ export async function GraphicWork({locale, contact}: {locale: Locale; contact: C
                   <bdi>{name}</bdi><ArrowUpRight size={17} aria-hidden="true" className="arrow-diagonal" />
                 </span>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="graphic-group graphic-social" aria-labelledby="pomex-title">
+          <div className="graphic-group-heading">
+            <h3 id="pomex-title">{copy("instagramPosts")}</h3>
+            <bdi>POME X</bdi>
+          </div>
+          <div className="graphic-covers" dir="ltr">
+            {(["pomexInvesting", "pomexPayments", "pomexCampaign"] as const).map((name, i) => (
+              <InstagramPost key={name} post={i + 1} title={copy(name)} locale={locale} />
             ))}
           </div>
         </section>
